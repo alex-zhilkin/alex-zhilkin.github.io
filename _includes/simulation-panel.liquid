@@ -12,7 +12,8 @@
           <a href="https://github.com/lammps/lammps.js">lammps.js</a>
           <span>browser-native molecular simulation with LAMMPS and WebAssembly</span>
         </div>
-        <div id="sim-status" class="sim-status">Loading simulation...</div>
+        <div id="sim-status" class="sim-status">Ready to start locally in your browser.</div>
+        <button id="sim-start" class="sim-start" type="button">Run simulation</button>
       </div>
     </div>
   </div>
@@ -20,7 +21,7 @@
   <div class="simulation-metrics">
     <div class="sim-metric">
       <span class="sim-label">State</span>
-      <span id="sim-state" class="sim-value">Initializing</span>
+      <span id="sim-state" class="sim-value">Not started</span>
     </div>
     <div class="sim-metric">
       <span class="sim-label">Radius of gyration</span>

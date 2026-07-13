@@ -1079,3 +1079,35 @@ html[data-theme="dark"] .publications-page h2::before {
   }
 }
 
+.sim-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 0.75rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid rgba(42, 93, 87, 0.34);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--global-theme-color);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sim-start:hover,
+.sim-start:focus-visible {
+  background: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+}
+
+.sim-start:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+html[data-theme="dark"] .sim-start {
+  background: rgba(23, 35, 45, 0.78);
+  border-color: rgba(116, 177, 167, 0.34);
+}
+
