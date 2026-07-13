@@ -1,5 +1,5 @@
-title: Alexander Zhilkin
-description: Alexander Zhilkin is a PhD student at the Technion working on computational molecular engineering, molecular simulation, machine learning, and scientific software.
+title: Alex Zhilkin
+description: Alex Zhilkin, also Alexander Zhilkin, is a PhD student at the Technion working on computational molecular engineering, molecular simulation, machine learning, and scientific software.
 url: "https://alex-zhilkin.github.io"
 baseurl: ""
 lang: en
@@ -8,7 +8,6 @@ remote_theme: alshedivat/al-folio
 plugins:
   - jekyll-remote-theme
   - jekyll-feed
-  - jekyll-sitemap
   - jekyll-seo-tag
   - jekyll-socials
 
@@ -26,7 +25,7 @@ collections:
     permalink: /papers/:name/
 
 author:
-  name: Alexander Zhilkin
+  name: Alex Zhilkin
   email: jilkinalex@gmail.com
   github: alex-zhilkin
   linkedin: alex-zhilkin

@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Alexander Zhilkin
+title: Alex Zhilkin
 subtitle: PhD student in computational molecular engineering at the Technion.
 permalink: /
 nav: true

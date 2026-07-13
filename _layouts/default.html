@@ -3,8 +3,41 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-    <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace }}">
+    {% assign seo_description = page.description | default: page.subtitle | default: site.description | strip_html | normalize_whitespace %}
+    {% if page.url == '/' %}
+      {% assign seo_title = 'Alex Zhilkin | Computational Molecular Engineering' %}
+    {% elsif page.title %}
+      {% assign seo_title = page.title | append: ' | Alex Zhilkin' %}
+    {% else %}
+      {% assign seo_title = site.title %}
+    {% endif %}
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}">
+    <meta name="author" content="Alex Zhilkin">
+    <meta property="og:title" content="{{ seo_title }}">
+    <meta property="og:description" content="{{ seo_description }}">
+    <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alex Zhilkin",
+        "alternateName": "Alexander Zhilkin",
+        "url": "{{ '/' | absolute_url }}",
+        "email": "mailto:{{ site.author.email }}",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Technion - Israel Institute of Technology"
+        },
+        "sameAs": [
+          "https://github.com/{{ site.author.github }}",
+          "https://www.linkedin.com/in/{{ site.author.linkedin }}/",
+          "https://orcid.org/{{ site.author.orcid }}",
+          "https://scholar.google.com/citations?user={{ site.author.scholar_userid }}"
+        ]
+      }
+    </script>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
