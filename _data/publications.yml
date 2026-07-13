@@ -10,6 +10,17 @@
   paper: "https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418"
   arxiv: "2602.19936"
 
+- title: "Collective Variable-Guided Engineering of the Free-Energy Surface of a Small Peptide"
+  authors: "Muralika Medaparambath, Alexander Zhilkin, Dan Mendels"
+  venue: "Journal of Chemical Information and Modeling"
+  year: 2026
+  status: "article"
+  featured: false
+  summary: "Uses CV-FEST and HLDA on short molecular dynamics trajectories to guide mutation analysis in CLN025, connecting collective-variable structure to mutation-induced shifts in peptide free-energy landscapes."
+  doi: "10.1021/acs.jcim.6c00674"
+  paper: "https://pubs.acs.org/doi/10.1021/acs.jcim.6c00674"
+  arxiv: "2602.19906"
+
 - title: "Scaling Up Bayesian DAG Sampling"
   authors: "Daniele Nikzad, Alexander Zhilkin, Juha Harviainen, Jack Kuipers, Giusi Moffa, Mikko Koivisto"
   venue: "arXiv preprint"

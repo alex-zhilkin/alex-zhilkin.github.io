@@ -1,12 +1,46 @@
 ---
 layout: default
 ---
+{% assign featured = site.data.publications | where: "featured", true | first %}
 <div class="post editorial-home">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.subtitle %}
-    <p class="desc">{{ page.subtitle }}</p>
-    {% endif %}
+  <header class="post-header home-hero">
+    <div class="home-hero-main">
+      <p class="section-kicker">Computational molecular engineering</p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.subtitle %}
+      <p class="desc">{{ page.subtitle }}</p>
+      {% endif %}
+      <div class="home-actions" aria-label="Primary links">
+        <a class="home-action primary" href="{{ '/publications/' | relative_url }}">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+          <span>Publications</span>
+        </a>
+        {% if featured.details %}
+        <a class="home-action" href="{{ featured.details | relative_url }}">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <span>Featured paper</span>
+        </a>
+        {% endif %}
+        <a class="home-action" href="mailto:{{ site.author.email }}">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>Email</span>
+        </a>
+      </div>
+    </div>
+    <aside class="home-snapshot" aria-label="Research snapshot">
+      <div>
+        <span>Affiliation</span>
+        <strong>Technion, Mendels Lab</strong>
+      </div>
+      <div>
+        <span>Focus</span>
+        <strong>Molecular simulation, collective variables, ML</strong>
+      </div>
+      <div>
+        <span>Software</span>
+        <strong>Scientific computing and browser-based simulation</strong>
+      </div>
+    </aside>
   </header>
 
   <article>
