@@ -1,10 +1,11 @@
 ---
 layout: home
-title: Alex Zhilkin
-subtitle: PhD student in computational molecular engineering at the Technion.
+title: Alexander Zhilkin
+subtitle: Alex Zhilkin · Computational molecular engineering at the Technion
 permalink: /
 nav: true
 nav_order: 1
+last_modified_at: 2026-08-14
 ---
 
 I am Alex Zhilkin, a PhD student at the Technion – Israel Institute of Technology, working in the [Mendels Lab for Computational Molecular Engineering](https://mendelsgroup.net.technion.ac.il/). I develop computational methods for molecular simulation, collective variables, free-energy surfaces, and machine learning.

@@ -8,6 +8,7 @@ remote_theme: alshedivat/al-folio
 plugins:
   - jekyll-remote-theme
   - jekyll-feed
+  - jekyll-sitemap
   - jekyll-seo-tag
   - jekyll-socials
 

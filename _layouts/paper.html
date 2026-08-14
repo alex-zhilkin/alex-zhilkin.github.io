@@ -21,8 +21,11 @@ layout: default
       {% if page.paper %}<a href="{{ page.paper }}">Paper</a>{% endif %}
       {% if page.doi %}<a href="https://doi.org/{{ page.doi }}">DOI</a>{% endif %}
       {% if page.arxiv %}<a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>{% endif %}
-      {% if page.github %}<a href="{{ page.github }}">GitHub</a>{% endif %}
-      {% if page.zenodo %}<a href="{{ page.zenodo }}">Zenodo</a>{% endif %}
+      {% if page.code_repository %}<a href="{{ page.code_repository }}">Code repository</a>{% endif %}
+      {% if page.dataset_archive %}<a href="{{ page.dataset_archive }}">Dataset archive</a>{% endif %}
+      <a href="{{ '/assets/bib/guiding-peptide-kinetics.bib' | relative_url }}" download>Download .bib</a>
+      <button class="pub-action" type="button" data-copy-target="paper-bibtex">Copy BibTeX</button>
+      <button class="pub-action" type="button" data-copy="{{ page.doi }}">Copy DOI</button>
     </p>
   </header>
 
@@ -53,4 +56,42 @@ layout: default
       </div>
     </div>
   </article>
+  <textarea id="paper-bibtex" class="sr-only" aria-hidden="true">@article{Zhilkin2026Guiding,
+  author = {Zhilkin, Alexander and Medaparambath, Muralika and Mendels, Dan},
+  title = {Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers},
+  journal = {Journal of Chemical Theory and Computation},
+  year = {2026},
+  volume = {22},
+  number = {9},
+  pages = {4573--4580},
+  doi = {10.1021/acs.jctc.6c00418},
+  url = {https://doi.org/10.1021/acs.jctc.6c00418}
+}</textarea>
 </div>
+<script>
+  const copyText = async (value) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+    const fallback = document.createElement('textarea');
+    fallback.value = value;
+    fallback.setAttribute('readonly', '');
+    fallback.style.position = 'fixed';
+    fallback.style.opacity = '0';
+    document.body.appendChild(fallback);
+    fallback.select();
+    document.execCommand('copy');
+    fallback.remove();
+  };
+  document.querySelectorAll('[data-copy], [data-copy-target]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const target = button.dataset.copyTarget;
+      const value = target ? document.getElementById(target).value : button.dataset.copy;
+      await copyText(value);
+      const label = button.textContent;
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = label; }, 1600);
+    });
+  });
+</script>

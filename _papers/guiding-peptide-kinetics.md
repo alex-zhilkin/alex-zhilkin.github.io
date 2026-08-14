@@ -6,6 +6,12 @@ kicker: Research Article
 authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
 venue: Journal of Chemical Theory and Computation
 year: 2026
+date: 2026-04-20
+last_modified_at: 2026-08-14
+volume: 22
+issue: 9
+firstpage: 4573
+lastpage: 4580
 status: recent paper
 system: Chignolin point mutations
 methods:
@@ -16,7 +22,24 @@ methods:
 doi: 10.1021/acs.jctc.6c00418
 paper: https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418
 arxiv: "2602.19936"
+code_name: Guiding peptide kinetics reproduction code
+code_repository: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
+dataset_name: Guiding peptide kinetics reproduction dataset
+dataset_archive: https://zenodo.org/records/18864705
+dataset_doi: 10.5281/zenodo.18864705
+og_image: /assets/img/mfpt-lambda-corr-scatter.png
+og_image_alt: Correlation between the HLDA eigenvalue and mutation-dependent mean first passage time ratios.
+abstract: >-
+  While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a data-efficient framework for engineering protein conformational kinetics by rationally reshaping free-energy landscapes to control transition rates. Built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, the approach is validated on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable folded and unfolded basins, requiring only limited local sampling rather than exhaustive rare-event simulations. Notably, the HLDA CV derived solely from the wild-type system provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that mutation-dependent kinetic effects can be inferred from minimal in-basin sampling, providing a practical route for guiding peptide and protein engineering through collective-variable design, free-energy surface engineering, and data-efficient molecular simulation.
 ---
+
+<div class="key-result" markdown="1">
+**Key result in one sentence.** A collective variable learned from short wild-type simulations predicts which Chignolin mutations will accelerate or slow conformational transitions.
+</div>
+
+## Abstract
+
+While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a data-efficient framework for engineering protein conformational kinetics by rationally reshaping free-energy landscapes to control transition rates. Built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, the approach is validated on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable folded and unfolded basins, requiring only limited local sampling rather than exhaustive rare-event simulations. Notably, the HLDA CV derived solely from the wild-type system provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that mutation-dependent kinetic effects can be inferred from minimal in-basin sampling, providing a practical route for guiding peptide and protein engineering through collective-variable design, free-energy surface engineering, and data-efficient molecular simulation.
 
 ## Overview
 
@@ -65,3 +88,20 @@ That connects three things that are often treated separately:
 - [Published paper](https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418)
 - [arXiv preprint](https://arxiv.org/abs/2602.19936)
 - [DOI](https://doi.org/10.1021/acs.jctc.6c00418)
+- [Code repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics)
+- [Dataset archive](https://zenodo.org/records/18864705)
+
+## Reproduction instructions
+
+1. Clone the [code repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics).
+2. Create the supplied Conda environment with `conda env create -f environment.yml`, activate `protein-fes`, then run `pip install -e .`.
+3. Restore the archived data with `./scripts/unpack_data.sh`.
+4. Run the notebooks in `src/paper_plots/` to regenerate the figures. The repository also documents how to regenerate the MFPT inputs from its PLUMED templates.
+
+### Cite the code
+
+For the software and analysis workflow, cite this article and link to the [reproduction repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics). The repository’s `CITATION.cff` specifies the maintainers’ preferred citation.
+
+### Cite the dataset
+
+For the archived input data and snapshot, cite the article and the dataset DOI: [10.5281/zenodo.18864705](https://doi.org/10.5281/zenodo.18864705).

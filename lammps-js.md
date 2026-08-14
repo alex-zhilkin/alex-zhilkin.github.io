@@ -5,6 +5,7 @@ description: A browser-native polymer dynamics demo running LAMMPS through WebAs
 permalink: /lammps-js/
 nav: true
 nav_order: 3
+last_modified_at: 2026-08-14
 ---
 
 [lammps.js](https://github.com/lammps/lammps.js) brings LAMMPS molecular simulation into the browser through WebAssembly. This page runs a bead-spring polymer trajectory locally and renders it as a live scene.
