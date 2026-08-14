@@ -22,15 +22,20 @@ methods:
 doi: 10.1021/acs.jctc.6c00418
 paper: https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418
 arxiv: "2602.19936"
+pmcid: PMC13173532
+pmid: "42007551"
+pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
+pubmed: https://pubmed.ncbi.nlm.nih.gov/42007551/
 code_name: Guiding peptide kinetics reproduction code
 code_repository: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
 dataset_name: Guiding peptide kinetics reproduction dataset
-dataset_archive: https://zenodo.org/records/18864705
-dataset_doi: 10.5281/zenodo.18864705
+dataset_archive: https://zenodo.org/records/18864706
+dataset_doi: 10.5281/zenodo.18864706
+dataset_concept_doi: 10.5281/zenodo.18864705
 og_image: /assets/img/mfpt-lambda-corr-scatter.png
 og_image_alt: Correlation between the HLDA eigenvalue and mutation-dependent mean first passage time ratios.
 abstract: >-
-  While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a data-efficient framework for engineering protein conformational kinetics by rationally reshaping free-energy landscapes to control transition rates. Built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, the approach is validated on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable folded and unfolded basins, requiring only limited local sampling rather than exhaustive rare-event simulations. Notably, the HLDA CV derived solely from the wild-type system provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that mutation-dependent kinetic effects can be inferred from minimal in-basin sampling, providing a practical route for guiding peptide and protein engineering through collective-variable design, free-energy surface engineering, and data-efficient molecular simulation.
+  While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a framework to rationally reshape this landscape in order to control conformational transition rates, built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, and validate it on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable basins, requiring only limited sampling within each basin. Notably, the HLDA CV derived solely from the wild-type system already provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, we find that the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that kinetic effects of point mutations can be inferred from minimal local sampling, providing a practical route for guiding the engineering of transition rates without exhaustive simulations or large training data sets.
 ---
 
 <div class="key-result" markdown="1">
@@ -39,7 +44,7 @@ abstract: >-
 
 ## Abstract
 
-While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a data-efficient framework for engineering protein conformational kinetics by rationally reshaping free-energy landscapes to control transition rates. Built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, the approach is validated on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable folded and unfolded basins, requiring only limited local sampling rather than exhaustive rare-event simulations. Notably, the HLDA CV derived solely from the wild-type system provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that mutation-dependent kinetic effects can be inferred from minimal in-basin sampling, providing a practical route for guiding peptide and protein engineering through collective-variable design, free-energy surface engineering, and data-efficient molecular simulation.
+While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a framework to rationally reshape this landscape in order to control conformational transition rates, built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, and validate it on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable basins, requiring only limited sampling within each basin. Notably, the HLDA CV derived solely from the wild-type system already provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, we find that the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that kinetic effects of point mutations can be inferred from minimal local sampling, providing a practical route for guiding the engineering of transition rates without exhaustive simulations or large training data sets.
 
 ## Overview
 
@@ -86,10 +91,13 @@ That connects three things that are often treated separately:
 ## Links
 
 - [Published paper](https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418)
+- [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/) — PMCID: PMC13173532
+- [PubMed record](https://pubmed.ncbi.nlm.nih.gov/42007551/) — PMID: 42007551
 - [arXiv preprint](https://arxiv.org/abs/2602.19936)
 - [DOI](https://doi.org/10.1021/acs.jctc.6c00418)
 - [Code repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics)
-- [Dataset archive](https://zenodo.org/records/18864705)
+- [Dataset snapshot](https://zenodo.org/records/18864706) — version DOI: 10.5281/zenodo.18864706
+- [Dataset archive family](https://doi.org/10.5281/zenodo.18864705) — concept DOI: 10.5281/zenodo.18864705
 
 ## Reproduction instructions
 
@@ -104,4 +112,4 @@ For the software and analysis workflow, cite this article and link to the [repro
 
 ### Cite the dataset
 
-For the archived input data and snapshot, cite the article and the dataset DOI: [10.5281/zenodo.18864705](https://doi.org/10.5281/zenodo.18864705).
+For the exact archived snapshot used with this work, cite version DOI [10.5281/zenodo.18864706](https://doi.org/10.5281/zenodo.18864706). Concept DOI [10.5281/zenodo.18864705](https://doi.org/10.5281/zenodo.18864705) represents the archive across all versions and is the identifier cited in the published article’s data-availability statement.

@@ -317,7 +317,9 @@ a {
 }
 
 .paper-page .post-title {
-  max-width: 14ch;
+  max-width: 20ch;
+  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  line-height: 1.08;
 }
 
 .paper-citation {

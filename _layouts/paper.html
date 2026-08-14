@@ -13,16 +13,18 @@ layout: default
     {% if page.authors or page.venue or page.year %}
     <p class="paper-citation">
       {% if page.authors %}{{ page.authors }}{% endif %}
-      {% if page.venue %}<span>{{ page.venue }}</span>{% endif %}
-      {% if page.year %}<span>{{ page.year }}</span>{% endif %}
+      {% if page.venue %}<span>{{ page.venue }}{% if page.volume %} {{ page.volume }}{% endif %}{% if page.issue %} ({{ page.issue }}){% endif %}{% if page.firstpage and page.lastpage %}, {{ page.firstpage }}–{{ page.lastpage }}{% endif %}{% if page.year %} ({{ page.year }}){% endif %}</span>{% endif %}
     </p>
     {% endif %}
     <p class="pub-links paper-actions">
       {% if page.paper %}<a href="{{ page.paper }}">Paper</a>{% endif %}
       {% if page.doi %}<a href="https://doi.org/{{ page.doi }}">DOI</a>{% endif %}
+      {% if page.pmc %}<a href="{{ page.pmc }}">PMC</a>{% endif %}
+      {% if page.pubmed %}<a href="{{ page.pubmed }}">PubMed</a>{% endif %}
       {% if page.arxiv %}<a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>{% endif %}
       {% if page.code_repository %}<a href="{{ page.code_repository }}">Code repository</a>{% endif %}
-      {% if page.dataset_archive %}<a href="{{ page.dataset_archive }}">Dataset archive</a>{% endif %}
+      {% if page.dataset_archive %}<a href="{{ page.dataset_archive }}">Dataset snapshot</a>{% endif %}
+      {% if page.dataset_concept_doi %}<a href="https://doi.org/{{ page.dataset_concept_doi }}">Dataset versions</a>{% endif %}
       <a href="{{ '/assets/bib/guiding-peptide-kinetics.bib' | relative_url }}" download>Download .bib</a>
       <button class="pub-action" type="button" data-copy-target="paper-bibtex">Copy BibTeX</button>
       <button class="pub-action" type="button" data-copy="{{ page.doi }}">Copy DOI</button>

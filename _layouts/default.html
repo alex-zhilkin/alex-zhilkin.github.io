@@ -42,6 +42,8 @@
     <meta name="citation_firstpage" content="{{ page.firstpage }}">
     <meta name="citation_lastpage" content="{{ page.lastpage }}">
     <meta name="citation_doi" content="{{ page.doi }}">
+    <meta name="citation_pmid" content="{{ page.pmid }}">
+    <meta name="citation_pmcid" content="{{ page.pmcid }}">
     {% endif %}
     <script type="application/ld+json">
     {% if page.layout == "paper" %}
@@ -91,6 +93,16 @@
                 "@type": "PropertyValue",
                 "propertyID": "arXiv",
                 "value": {{ page.arxiv | jsonify }}
+              },
+              {
+                "@type": "PropertyValue",
+                "propertyID": "PMCID",
+                "value": {{ page.pmcid | jsonify }}
+              },
+              {
+                "@type": "PropertyValue",
+                "propertyID": "PMID",
+                "value": {{ page.pmid | jsonify }}
               }
             ],
             "url": "{{ page.url | absolute_url }}",
@@ -105,7 +117,7 @@
               "issueNumber": "{{ page.issue }}"
             },
             "pagination": "{{ page.firstpage }}-{{ page.lastpage }}",
-            "sameAs": ["{{ page.paper }}", "https://arxiv.org/abs/{{ page.arxiv }}"],
+            "sameAs": ["{{ page.paper }}", "https://arxiv.org/abs/{{ page.arxiv }}", "{{ page.pmc }}", "{{ page.pubmed }}"],
             "mainEntityOfPage": "{{ page.url | absolute_url }}"
           }{% if page.code_repository %},
           {
@@ -122,7 +134,19 @@
             "@id": "{{ page.dataset_archive }}#dataset",
             "name": {{ page.dataset_name | jsonify }},
             "url": "{{ page.dataset_archive }}",
-            "identifier": "https://doi.org/{{ page.dataset_doi }}",
+            "identifier": [
+              {
+                "@type": "PropertyValue",
+                "propertyID": "DOI (version)",
+                "value": "{{ page.dataset_doi }}"
+              },
+              {
+                "@type": "PropertyValue",
+                "propertyID": "DOI (concept)",
+                "value": "{{ page.dataset_concept_doi }}"
+              }
+            ],
+            "isPartOf": { "@id": "https://doi.org/{{ page.dataset_concept_doi }}" },
             "isBasedOn": { "@id": "{{ page.url | absolute_url }}#article" }
           }{% endif %}
         ]
