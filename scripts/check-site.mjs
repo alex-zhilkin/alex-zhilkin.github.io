@@ -6,6 +6,9 @@ import { join } from "node:path";
 const read = path => readFileSync(join("_site", path), "utf8");
 const pages = readdirSync("_site", { recursive: true }).filter(path => path.endsWith("index.html"));
 assert.ok(pages.includes("index.html"), "Missing homepage");
+const origin = new URL(read("robots.txt").match(/^Sitemap: (\S+)/m)[1]).origin;
+const sitemap = new Set(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]));
+const titles = new Set();
 let links = 0;
 for (const file of pages) {
   const html = read(file);
@@ -13,12 +16,40 @@ for (const file of pages) {
   assert.doesNotMatch(html, /(?:{{|{%)/, file);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(json, `Missing structured data on ${file}`);
-  JSON.parse(json[1]);
+  const graph = JSON.parse(json[1])["@graph"];
+  const canonical = new URL(file.replaceAll("\\", "/").replace(/index\.html$/, ""), origin).href;
+  assert.ok(html.includes(`rel="canonical" href="${canonical}"`), file);
+  assert.ok(html.includes(`property="og:url" content="${canonical}"`), file);
+  assert.ok(sitemap.has(canonical), `Missing sitemap entry for ${canonical}`);
+  const title = html.match(/<title>(.+)<\/title>/)?.[1];
+  assert.ok(title && !titles.has(title), `Missing or duplicate title on ${file}`);
+  titles.add(title);
+  const person = graph.find(node => node["@type"] === "Person");
+  assert.ok(person?.name && person.alternateName);
+  const entity = graph.find(node => node.url === canonical && !["WebSite", "Person"].includes(node["@type"]));
+  assert.ok(entity, `Missing page entity for ${file}`);
+  if (canonical === origin + "/") {
+    assert.equal(entity["@type"], "ProfilePage");
+    assert.equal(entity.mainEntity["@id"], person["@id"]);
+  }
+  if (entity["@type"] === "CollectionPage") {
+    const items = entity.mainEntity.itemListElement;
+    assert.equal(items.length, html.match(/<article\b/g).length);
+    for (const { item } of items) {
+      assert.ok(html.includes(item.name), item.name);
+      assert.ok(item.author.some(author => author["@id"] === person["@id"]), item.name);
+    }
+  }
+  if (entity["@type"] === "ScholarlyArticle") {
+    assert.equal(html.match(/name="citation_author"/g).length, entity.author.length);
+    assert.ok(html.includes(`name="citation_title" content="${title}"`), file);
+    assert.ok(entity.abstract && html.includes('id="abstract"'), file);
+  }
   const base = new URL(file.replaceAll("\\", "/"), "https://local.test/");
   for (const [, value] of html.matchAll(/\s(?:href|src|data-bib|data-input-url)="([^"]*)"/g)) {
     assert.ok(value, `Empty link on ${file}`);
     const url = new URL(value, base);
-    if (url.origin !== base.origin) continue;
+    if (url.origin !== base.origin && url.origin !== origin) continue;
     const target = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
     assert.ok(existsSync(join("_site", target)), `${file} links to missing ${value}`);
     if (url.hash) {

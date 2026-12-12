@@ -42,10 +42,6 @@ abstract: >-
 **Key result.** A collective variable learned from short wild-type simulations predicts which Chignolin mutations will accelerate or slow conformational transitions.
 </div>
 
-## Abstract
-
-{{ page.abstract }}
-
 ## Overview
 
 This work studies whether mutation-dependent peptide kinetics can be estimated without exhaustively simulating transition events for every candidate mutation. The approach uses molecular dynamics trajectories sampled within folded and unfolded metastable states to construct a collective variable that captures kinetic sensitivity.

@@ -1,0 +1,57 @@
+{
+  "@type": "ScholarlyArticle",
+  "@id": "{{ canonical }}#article",
+  "name": {{ page.title | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ description | jsonify }},
+  "abstract": {{ page.abstract | jsonify }},
+  "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ page.last_modified_at | date: '%Y-%m-%d' }}",
+  "url": {{ canonical | jsonify }},
+  "mainEntityOfPage": {{ canonical | jsonify }},
+  "image": {{ preview | jsonify }},
+  "author": {% include authors.json.liquid names=page.authors %},
+  "identifier": [
+    { "@type": "PropertyValue", "propertyID": "DOI", "value": {{ page.doi | jsonify }} },
+    { "@type": "PropertyValue", "propertyID": "arXiv", "value": {{ page.arxiv | jsonify }} },
+    { "@type": "PropertyValue", "propertyID": "PMCID", "value": {{ page.pmcid | jsonify }} },
+    { "@type": "PropertyValue", "propertyID": "PMID", "value": {{ page.pmid | jsonify }} }
+  ],
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": {{ page.issue | jsonify }},
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": {{ page.volume | jsonify }},
+      "isPartOf": { "@type": "Periodical", "name": {{ page.venue | jsonify }} }
+    }
+  },
+  "pagination": "{{ page.firstpage }}-{{ page.lastpage }}",
+  "sameAs": ["https://doi.org/{{ page.doi }}", "{{ page.paper }}", "https://arxiv.org/abs/{{ page.arxiv }}", "{{ page.pmc }}", "{{ page.pubmed }}"]
+}
+{% if page.code_repository %},
+{
+  "@type": "SoftwareSourceCode",
+  "@id": "{{ page.code_repository }}#software",
+  "name": {{ page.code_name | jsonify }},
+  "codeRepository": {{ page.code_repository | jsonify }},
+  "programmingLanguage": ["Python", "Jupyter Notebook", "Shell"],
+  "license": "https://spdx.org/licenses/MIT.html",
+  "citation": { "@id": "{{ canonical }}#article" }
+}
+{% endif %}
+{% if page.dataset_archive %},
+{
+  "@type": "Dataset",
+  "@id": "{{ page.dataset_archive }}#dataset",
+  "name": {{ page.dataset_name | jsonify }},
+  "description": {{ "Archived data for reproducing the analysis and figures in " | append: page.title | append: "." | jsonify }},
+  "url": {{ page.dataset_archive | jsonify }},
+  "identifier": [
+    { "@type": "PropertyValue", "propertyID": "DOI (version)", "value": "{{ page.dataset_doi }}" },
+    { "@type": "PropertyValue", "propertyID": "DOI (concept)", "value": "{{ page.dataset_concept_doi }}" }
+  ],
+  "isPartOf": { "@id": "https://doi.org/{{ page.dataset_concept_doi }}" },
+  "citation": { "@id": "{{ canonical }}#article" }
+}
+{% endif %}

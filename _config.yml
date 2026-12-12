@@ -16,6 +16,8 @@ collections:
 
 author:
   name: Alex Zhilkin
+  full_name: Alexander Zhilkin
+  lab: https://mendelsgroup.net.technion.ac.il/
   email: jilkinalex@gmail.com
   github: alex-zhilkin
   linkedin: alex-zhilkin
@@ -23,6 +25,12 @@ author:
   orcid: 0009-0002-7205-1387
 
 lammps_repo: https://github.com/andeplane/lammps.js
+
+defaults:
+  - scope:
+      path: "googlebaa894f47442cea6.html"
+    values:
+      sitemap: false
 
 exclude:
   - assets/dist

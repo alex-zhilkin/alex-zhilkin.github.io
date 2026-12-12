@@ -5,7 +5,7 @@ layout: default
   <div>
     <p class="eyebrow">{{ page.subtitle }}</p>
     <h1>{{ page.title }}</h1>
-    <div class="intro">{{ page.intro | markdownify }}</div>
+    <div class="intro">{{ page.intro | replace: "LAB_URL", site.author.lab | markdownify }}</div>
     <nav class="profiles" aria-label="Profiles">
       <a href="https://scholar.google.com/citations?user={{ site.author.scholar_userid }}&amp;hl=en">{% include icon.liquid name="scholar" %} Google Scholar</a>
       <a href="https://github.com/{{ site.author.github }}">{% include icon.liquid name="github" %} GitHub</a>
@@ -28,12 +28,11 @@ layout: default
     {% include featured-paper-card.liquid %}
     <article id="software">
       <a class="project" href="{{ '/lammps-js/' | relative_url }}">
-        <img src="{{ '/assets/img/polymer.webp' | relative_url }}" width="1200" height="480" alt="">
         <span class="label">Interactive demo</span>
-        <h3>lammps.js {% include icon.liquid name="arrow" %}</h3>
+        <h3>lammps.js polymer simulation {% include icon.liquid name="arrow" %}</h3>
       </a>
       <p>{{ page.software }}</p>
-      <a class="action" href="{{ site.lammps_repo }}">Source on GitHub {% include icon.liquid name="up-right" %}</a>
+      <a class="action" href="{{ site.lammps_repo }}">lammps.js on GitHub {% include icon.liquid name="up-right" %}</a>
     </article>
   </div>
 </section>

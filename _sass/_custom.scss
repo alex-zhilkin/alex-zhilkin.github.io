@@ -101,15 +101,14 @@ footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--line
 .eyebrow { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.45rem; }
 .eyebrow::before { content: ""; height: 2px; width: 2.25rem; background: var(--blue); }
 .intro { font-size: clamp(1.075rem, 1.48vw, 1.23rem); max-width: 68ch; line-height: 1.65; margin-top: .85rem; }
-.hero .intro { max-width: min(95%, 45ch); text-wrap: pretty; }
+.hero .intro { max-width: 95%; text-wrap: pretty; }
 .profiles { flex-wrap: wrap; gap: .25rem clamp(1rem, 2.15vw, 2rem); margin-top: 1.55rem; }
 .work, .background, .year, .paper-grid { border-top: 1px solid var(--line); padding-top: 2.6rem; }
 .projects { margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.project { display: block; }
-.project img { width: 100%; border-radius: 10px; margin-bottom: 1.25rem; }
+.project { display: block; width: 100%; }
 .project h3 { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin: .45rem 0; }
 .project .icon { color: var(--blue); width: 25px; height: 25px; }
-.projects article { display: flex; flex-direction: column; align-items: flex-start; }
+.projects article { border-top: 2px solid var(--ink); padding-top: 1.2rem; display: flex; flex-direction: column; align-items: flex-start; }
 .projects p { margin-bottom: .65rem; }
 .projects .action { margin-top: auto; }
 .action:hover { text-decoration: underline; text-underline-offset: .22em; }
@@ -118,6 +117,7 @@ footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--line
 .prose { max-width: 72ch; line-height: 1.78; }
 .prose p, .prose li { margin-bottom: 1rem; }
 .prose h2 { font-size: 2rem; margin: 2.4rem 0 1rem; }
+.paper-grid .prose h2:first-child { margin-top: 0; }
 .prose h3 { font-size: 1.55rem; margin: 1.75rem 0 .75rem; }
 .prose code { background: #edf0f6; padding: .1rem .3rem; font-size: .9em; }
 .prose ul, .prose ol { padding-left: 1.5rem; }
@@ -126,7 +126,7 @@ footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--line
 .page-header { padding-block: clamp(2.5rem, 5vw, 4rem) 2rem; }
 .year { grid-template-columns: 16% minmax(0, 1fr); padding-bottom: 3rem; }
 .year h2 { color: var(--blue); }
-.year article { max-width: 78ch; }
+.year article { scroll-margin-top: 2rem; max-width: 78ch; }
 .year article + article { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 2rem; }
 .year h3, .venue { margin-bottom: .75rem; }
 .venue { color: var(--muted); }
@@ -150,7 +150,8 @@ figcaption { color: var(--muted); font-size: .94rem; margin-top: 1rem; }
 .sim-toolbar button { background: var(--blue); border-color: var(--blue); color: white; min-width: 10rem; }
 .sim-toolbar button:hover { background: #1438ab; }
 .sim-toolbar button:disabled { opacity: .65; cursor: wait; }
-.simulation-stage { background: #fff3e8 url("../img/polymer.webp") center / cover; }
+.simulation-panel:not(.started) .simulation-stage { display: none; }
+.sim-toolbar { border-bottom: 1px solid var(--line); }
 .started .simulation-stage { background: radial-gradient(#ccd4e8 1px, transparent 1px) center / 20px 20px, #f4f7ff; }
 canvas { display: block; width: 100%; height: clamp(225px, min(28vw, 42vh), 370px); }
 .simulation-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1.4rem; }
@@ -167,7 +168,7 @@ canvas { display: block; width: 100%; height: clamp(225px, min(28vw, 42vh), 370p
   .hero, .background, .year, .paper-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .hero h1 { font-size: clamp(2.2rem, 11.3vw, 4.75rem); }
   .hero .intro { max-width: 56ch; }
-  .landscape { width: min(100%, 440px); margin: auto; }
+  .landscape { width: min(85%, 380px); margin: auto; }
   .profiles { column-gap: 1.4rem; }
   .citation { position: static; flex-flow: row wrap; align-items: center; }
   .citation h2 { width: 100%; }
@@ -199,7 +200,6 @@ canvas { display: block; width: 100%; height: clamp(225px, min(28vw, 42vh), 370p
   .profiles { display: grid; grid-template-columns: auto 1fr; gap: 0 2rem; }
   .profiles a { font-size: .93rem; }
   .profiles .icon { width: 20px; }
-  .simulation-stage { background-size: contain; background-repeat: no-repeat; }
 }
 
 @media (max-width: 370px) {

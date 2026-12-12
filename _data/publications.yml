@@ -2,10 +2,12 @@
   authors: "Alexander Zhilkin, Muralika Medaparambath, Dan Mendels"
   venue: "Journal of Chemical Theory and Computation"
   year: 2026
-  status: "recent paper"
+  slug: guiding-peptide-kinetics
+  pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
+  bibtex: /assets/bib/guiding-peptide-kinetics.bib
   featured: true
   short_title: "Guiding peptide kinetics"
-  summary: "We used short simulations of Chignolin to predict which mutations would speed up unfolding and which would slow it down."
+  summary: "Introduces a framework for rationally modifying free-energy surfaces to control conformational transition rates, using HLDA-based collective variables derived from limited metastable-state sampling."
   github: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
   zenodo: https://zenodo.org/records/18864706
   details: "/papers/guiding-peptide-kinetics/"
@@ -17,7 +19,9 @@
   authors: "Muralika Medaparambath, Alexander Zhilkin, Dan Mendels"
   venue: "Journal of Chemical Information and Modeling"
   year: 2026
-  status: "article"
+  slug: collective-variable-guided-engineering
+  pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13418176/
+  bibtex: /assets/bib/collective-variable-guided-engineering.bib
   featured: false
   summary: "Uses CV-FEST and HLDA on short molecular dynamics trajectories to guide mutation analysis in CLN025, connecting collective-variable structure to mutation-induced shifts in peptide free-energy landscapes."
   doi: "10.1021/acs.jcim.6c00674"
@@ -26,8 +30,13 @@
 
 - title: "Scaling Up Bayesian DAG Sampling"
   authors: "Daniele Nikzad, Alexander Zhilkin, Juha Harviainen, Jack Kuipers, Giusi Moffa, Mikko Koivisto"
-  venue: "arXiv preprint"
-  year: 2025
+  slug: scaling-up-bayesian-dag-sampling
+  pdf: https://raw.githubusercontent.com/mlresearch/v337/main/assets/nikzad26a/nikzad26a.pdf
+  venue: "42nd Conference on Uncertainty in Artificial Intelligence (UAI), PMLR 337, 4949–4971"
+  year: 2026
+  paper: https://proceedings.mlr.press/v337/nikzad26a.html
+  github: https://github.com/Sums-of-Products/gibby
+  bibtex: /assets/bib/scaling-up-bayesian-dag-sampling.bib
   featured: false
   summary: "Presents more efficient Bayesian DAG sampling methods, including faster basic graph moves and approximate parent-set pruning to improve scalability."
   arxiv: "2510.25254"
@@ -36,7 +45,9 @@
   authors: "Alexander Zhilkin"
   venue: "Master's thesis, University of Helsinki"
   year: 2025
-  status: "Master's thesis"
+  slug: bayesian-networks
+  record: https://hdl.handle.net/10138/593085
+  bibtex: /assets/bib/bayesian-networks.bib
   featured: false
   summary: "Introduces a Markov Equivalent Step for Bayesian network structure discovery MCMC, improving convergence and exploration of complex network-structure posteriors."
   thesis: "https://helda.helsinki.fi/server/api/core/bitstreams/d6264dcb-a219-45b6-abdb-b28f1e70b85a/content"

@@ -26,7 +26,11 @@ layout: default
         <span role="status"></span>
       </div>
     </aside>
-    <div class="prose">{{ content }}</div>
+    <div class="prose">
+      <h2 id="abstract">Abstract</h2>
+      <p>{{ page.abstract | escape }}</p>
+      {{ content }}
+    </div>
   </div>
 </article>
 <script type="module" src="{{ '/assets/js/cite.js' | relative_url }}" defer></script>

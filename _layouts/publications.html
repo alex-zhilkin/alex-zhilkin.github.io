@@ -12,21 +12,25 @@ layout: default
   <h2>{{ year.name }}</h2>
   <div>
     {% for paper in year.items %}
-    {% assign destination = paper.details | default: paper.paper | default: paper.thesis %}
+    {% assign destination = paper.details | default: paper.paper | default: paper.record | default: paper.thesis %}
     {% unless destination %}{% assign destination = 'https://arxiv.org/abs/' | append: paper.arxiv %}{% endunless %}
-    <article>
+    <article id="{{ paper.slug }}">
       <h3><a href="{{ destination | relative_url }}">{{ paper.title }}</a></h3>
       <p>{{ paper.authors | replace: 'Alexander Zhilkin', '<strong>Alexander Zhilkin</strong>' }}</p>
       <p class="venue">{{ paper.venue }}</p>
       {% if paper.summary %}<p>{{ paper.summary }}</p>{% endif %}
       <div class="pub-links">
         {% if paper.details %}<a href="{{ paper.details | relative_url }}">Overview</a>{% endif %}
-        {% if paper.paper %}<a href="{{ paper.paper }}">Paper</a>{% endif %}
+        {% if paper.pmc %}<a href="{{ paper.pmc }}">Open full text</a>{% endif %}
+        {% if paper.pdf %}<a href="{{ paper.pdf }}">Full text (PDF)</a>{% endif %}
+        {% if paper.paper %}<a href="{{ paper.paper }}">{% if paper.doi %}Journal{% else %}Proceedings{% endif %}</a>{% endif %}
         {% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}">DOI</a>{% endif %}
         {% if paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>{% endif %}
+        {% if paper.record %}<a href="{{ paper.record }}">University record</a>{% endif %}
         {% if paper.thesis %}<a href="{{ paper.thesis }}">Thesis (PDF)</a>{% endif %}
         {% if paper.github %}<a href="{{ paper.github }}">Code</a>{% endif %}
         {% if paper.zenodo %}<a href="{{ paper.zenodo }}">Dataset</a>{% endif %}
+        {% if paper.bibtex %}<a href="{{ paper.bibtex | relative_url }}" download aria-label="Download BibTeX for {{ paper.title | escape }}">BibTeX</a>{% endif %}
       </div>
     </article>
     {% endfor %}

@@ -17,11 +17,13 @@ Open [the local site](http://127.0.0.1:4000). The simulation needs the files gen
 
 ## Update the site
 
-- [Homepage](index.md) contains the introduction, background and software description. [Site settings](_config.yml) supply contact details, profile IDs and the project URL.
-- [Publications](_data/publications.yml) are grouped by year, newest first. List entries within each year in the desired order. The first entry marked `featured: true` appears on the homepage. Its `short_title` is optional. Provide a `details` path or `paper` URL for the featured article.
+- [Homepage](index.md) contains the introduction, background and software description. [Site settings](_config.yml) supply contact details, profile IDs and the project and lab URLs.
+- [Publications](_data/publications.yml) are grouped by year, newest first. List entries within each year in the desired order. The first entry marked `featured: true` appears on the homepage. Its `short_title` is optional. Give each entry a unique `slug` for its permanent link, and a `bibtex` path for citation downloads. Provide a `details` path or `paper` URL for the featured article.
 - [Paper pages](_papers/) contain the abstract, citation metadata and article text. Update the corresponding [BibTeX file](assets/bib/) when changing a citation. Copy and download use the same file.
 - [Simulation](lammps-js.md) uses [this LAMMPS input](assets/simulations/polymer-chain.lmp) and [the browser renderer](assets/js/polymer-demo.js). The renderer assumes a two-dimensional equal-mass chain with consecutive atom IDs.
-- [Layouts](_layouts/), [includes](_includes/) and [styles](_sass/_custom.scss) control the appearance. Font licenses are in [assets/fonts](assets/fonts/). The landscape, contour and polymer images on the homepage are illustrations.
+- [Layouts](_layouts/), [includes](_includes/) and [styles](_sass/_custom.scss) control the appearance. Font licenses are in [assets/fonts](assets/fonts/). The free-energy landscape on the homepage is an illustration.
+
+[Search and sharing metadata](_includes/metadata.liquid) uses page titles, descriptions, publication records and author details. Set `seo_title` to override the browser title.
 
 ## Publish
 

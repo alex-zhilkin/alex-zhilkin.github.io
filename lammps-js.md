@@ -1,7 +1,8 @@
 ---
 layout: simulation
 title: lammps.js
-description: A browser-native polymer dynamics demo running LAMMPS through WebAssembly with live measurements of the chain’s shape.
+seo_title: lammps.js | Interactive LAMMPS polymer simulation by Alex Zhilkin
+description: Run a two-dimensional polymer simulation in your browser with lammps.js and WebAssembly. Track radius of gyration and end-to-end distance as the chain moves.
 permalink: /lammps-js/
 last_modified_at: 2026-12-12
 ---

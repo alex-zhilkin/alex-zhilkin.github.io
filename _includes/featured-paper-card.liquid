@@ -2,7 +2,6 @@
 {% if paper %}
 <article>
   <a class="project" href="{{ paper.details | default: paper.paper | relative_url }}">
-    <img src="{{ '/assets/img/contours.webp' | relative_url }}" width="1200" height="480" alt="">
     <span class="label">Research article &nbsp;·&nbsp; {{ paper.year }}</span>
     <h3>{{ paper.short_title | default: paper.title }} {% include icon.liquid name="arrow" %}</h3>
   </a>
