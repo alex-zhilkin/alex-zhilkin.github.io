@@ -2,8 +2,8 @@
 {% assign canonical = page.url | replace: 'index.html', '' | absolute_url %}
 {% assign seo_title = page.seo_title | default: page.title | default: site.title %}
 {% assign description = page.description | default: page.subtitle | default: site.description | strip_html | normalize_whitespace %}
-{% assign preview = page.og_image | default: '/assets/img/share.jpg' | absolute_url %}
-{% assign preview_alt = page.og_image_alt | default: 'Alexander Zhilkin, Mendels Lab at the Technion, with a free-energy landscape illustration.' %}
+{% assign preview = page.og_image | default: '/assets/img/alexander-zhilkin.png' | absolute_url %}
+{% assign preview_alt = page.og_image_alt | default: 'Alexander Zhilkin · Computational molecular engineering · Technion' %}
 
 <title>{{ seo_title | escape }}</title>
 <meta name="description" content="{{ description | escape }}">

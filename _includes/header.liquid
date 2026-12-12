@@ -1,13 +1,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap">
-  <a class="brand" href="{{ '/' | relative_url }}">
-    <img src="{{ '/assets/img/mark.svg' | relative_url }}" width="40" height="40" alt="">
-    {{ site.title }}
-  </a>
   <nav aria-label="Main">
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+    <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>About</a>
     <a href="{{ '/publications/' | relative_url }}"{% if page.layout == 'publications' %} aria-current="page"{% elsif page.layout == 'paper' %} aria-current="true"{% endif %}>Publications</a>
     <a href="{{ '/lammps-js/' | relative_url }}"{% if page.layout == 'simulation' %} aria-current="page"{% endif %}>Simulation</a>
   </nav>
-  <a class="contact" href="mailto:{{ site.author.email }}">{% include icon.liquid name="mail" %} Contact</a>
+  <a class="contact" href="mailto:{{ site.author.email }}">
+    <span class="email">{{ site.author.email }}</span><span class="short-email">Email</span>
+    {% include icon.liquid name="up-right" %}
+  </a>
 </header>

@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {% include metadata.liquid %}
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{% if page.layout == 'simulation' %} 'unsafe-eval'{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/mark.svg' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/initials.svg' | relative_url }}">
     <link rel="preload" href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body>
     {% include header.liquid %}
-    <main class="wrap" id="main">
+    <main class="wrap {{ page.layout }}" id="main">
       {{ content }}
     </main>
     <footer class="wrap" id="contact">
-      <a class="action" href="mailto:{{ site.author.email }}">{% include icon.liquid name="mail" %} {{ site.author.email }}</a>
-      <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <a href="{{ '/' | relative_url }}">{{ site.author.full_name }}</a>
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
     </footer>
   </body>
 </html>

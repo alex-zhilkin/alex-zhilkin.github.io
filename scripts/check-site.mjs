@@ -22,6 +22,8 @@ let links = 0;
 for (const file of pages) {
   const html = read(file);
   assert.match(html, /<link rel="stylesheet" href="\/assets\/css\/main\.css[?"]/, file);
+  const preview = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  assert.ok(preview && existsSync(join("_site", new URL(preview).pathname)), "Missing link preview on " + file);
   assert.equal(html.match(/<h1\b/g)?.length, 1, file);
   assert.doesNotMatch(html, /(?:{{|{%)/, file);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

@@ -6,7 +6,6 @@
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
   bibtex: /assets/bib/guiding-peptide-kinetics.bib
   featured: true
-  short_title: "Guiding peptide kinetics"
   summary: "Introduces a framework for rationally modifying free-energy surfaces to control conformational transition rates, using HLDA-based collective variables derived from limited metastable-state sampling."
   github: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
   zenodo: https://zenodo.org/records/18864706
@@ -22,7 +21,7 @@
   slug: collective-variable-guided-engineering
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13418176/
   bibtex: /assets/bib/collective-variable-guided-engineering.bib
-  featured: false
+  featured: true
   summary: "Uses CV-FEST and HLDA on short molecular dynamics trajectories to guide mutation analysis in CLN025, connecting collective-variable structure to mutation-induced shifts in peptide free-energy landscapes."
   doi: "10.1021/acs.jcim.6c00674"
   paper: "https://pubs.acs.org/doi/10.1021/acs.jcim.6c00674"
@@ -37,7 +36,8 @@
   paper: https://proceedings.mlr.press/v337/nikzad26a.html
   github: https://github.com/Sums-of-Products/gibby
   bibtex: /assets/bib/scaling-up-bayesian-dag-sampling.bib
-  featured: false
+  short_venue: Conference on Uncertainty in Artificial Intelligence (UAI)
+  featured: true
   summary: "Presents more efficient Bayesian DAG sampling methods, including faster basic graph moves and approximate parent-set pruning to improve scalability."
   arxiv: "2510.25254"
 

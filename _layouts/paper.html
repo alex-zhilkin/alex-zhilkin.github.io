@@ -3,7 +3,6 @@ layout: default
 ---
 <article>
   <header class="page-header paper-header">
-    <a class="action back" href="{{ '/publications/' | relative_url }}">{% include icon.liquid name="arrow" %} Publications</a>
     <h1>{{ page.title }}</h1>
     <p>{{ page.authors }}</p>
     <p class="venue">{{ page.venue }} {{ page.volume }} ({{ page.issue }}), {{ page.firstpage }}–{{ page.lastpage }} ({{ page.year }})</p>
@@ -15,22 +14,17 @@ layout: default
       <a href="{{ page.dataset_archive }}">Dataset</a>
     </div>
   </header>
-  <div class="paper-grid">
-    <aside aria-label="Cite this paper">
-      <div class="citation">
-        <h2>Cite this paper</h2>
-        <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>
-        {% if page.bibtex %}<a href="{{ page.bibtex | relative_url }}" download>Download BibTeX</a>
-        <button type="button" data-bib="{{ page.bibtex | relative_url }}" hidden>Copy BibTeX</button>{% endif %}
-        <button type="button" data-copy="{{ page.doi }}" hidden>Copy DOI</button>
-        <span role="status"></span>
-      </div>
-    </aside>
-    <div class="prose">
-      <h2 id="abstract">Abstract</h2>
-      <p>{{ page.abstract | escape }}</p>
-      {{ content }}
-    </div>
+  <aside class="citation" aria-label="Cite this paper">
+    <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>
+    {% if page.bibtex %}<a href="{{ page.bibtex | relative_url }}" download>Download BibTeX</a>
+    <button type="button" data-bib="{{ page.bibtex | relative_url }}" hidden>Copy BibTeX</button>{% endif %}
+    <button type="button" data-copy="{{ page.doi }}" hidden>Copy DOI</button>
+    <span role="status"></span>
+  </aside>
+  <div class="prose">
+    <h2 id="abstract">Abstract</h2>
+    <p>{{ page.abstract | escape }}</p>
+    {{ content }}
   </div>
 </article>
 <script type="module" src="{{ '/assets/js/cite.js' | relative_url }}" defer></script>

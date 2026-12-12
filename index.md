@@ -9,7 +9,7 @@ last_modified_at: 2026-12-12
 intro: >-
   I am Alex Zhilkin, a PhD student at the Technion – Israel Institute of Technology, working in the [Mendels Lab for Computational Molecular Engineering](LAB_URL). I develop computational methods for molecular simulation, collective variables, free-energy surfaces, and machine learning.
 software: >-
-  I co-authored lammps.js, which compiles LAMMPS to WebAssembly for interactive molecular simulation in the browser.
+  I co-authored [lammps.js](PROJECT_URL), which compiles LAMMPS to WebAssembly for interactive molecular simulation in the browser.
 ---
 
 My current work studies how low-dimensional collective variables and local molecular fluctuations can explain and guide [peptide kinetics]({{ '/papers/guiding-peptide-kinetics/' | relative_url }}). I use CV-FEST and HLDA to connect limited metastable-state sampling with free-energy barriers, conformational change, and mutation-dependent unfolding rates.

@@ -1,41 +1,48 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div>
-    <p class="eyebrow">{{ page.subtitle }}</p>
-    <h1>{{ page.title }}</h1>
-    <div class="intro">{{ page.intro | replace: "LAB_URL", site.author.lab | markdownify }}</div>
-    <nav class="profiles" aria-label="Profiles">
-      <a href="https://scholar.google.com/citations?user={{ site.author.scholar_userid }}&amp;hl=en">{% include icon.liquid name="scholar" %} Google Scholar</a>
-      <a href="https://github.com/{{ site.author.github }}">{% include icon.liquid name="github" %} GitHub</a>
-      <a href="https://orcid.org/{{ site.author.orcid }}">{% include icon.liquid name="orcid" %} ORCID</a>
-      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">{% include icon.liquid name="linkedin" %} LinkedIn</a>
-    </nav>
-  </div>
-  <img class="landscape" src="{{ '/assets/img/landscape.webp' | relative_url }}"
-       srcset="{{ '/assets/img/landscape-small.webp' | relative_url }} 775w, {{ '/assets/img/landscape.webp' | relative_url }} 1240w"
-       sizes="(max-width: 800px) 94vw, (max-width: 1240px) 44vw, 550px"
-       width="1240" height="844" fetchpriority="high"
-       alt="Illustration of a path over a free-energy barrier between two molecular states.">
-</section>
-<section class="work" id="research">
+<header class="page-header">
+  <h1>{{ page.title }}</h1>
+  <div class="intro">{{ page.intro | replace: "LAB_URL", site.author.lab | markdownify }}</div>
+  <nav class="profiles" aria-label="Profiles">
+    <a href="https://scholar.google.com/citations?user={{ site.author.scholar_userid }}&amp;hl=en">Google Scholar {% include icon.liquid name="up-right" %}</a>
+    <a href="https://orcid.org/{{ site.author.orcid }}">ORCID {% include icon.liquid name="up-right" %}</a>
+    <a href="https://github.com/{{ site.author.github }}">GitHub {% include icon.liquid name="up-right" %}</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn {% include icon.liquid name="up-right" %}</a>
+  </nav>
+</header>
+
+<section class="selected" id="research">
   <div class="heading-row">
-    <h2>Selected work</h2>
-    <a class="action" href="{{ '/publications/' | relative_url }}">All publications {% include icon.liquid name="arrow" %}</a>
+    <h2>Selected publications</h2>
+    <a class="action" href="{{ '/publications/' | relative_url }}">View all {% include icon.liquid name="arrow" %}</a>
   </div>
-  <div class="projects">
-    {% include featured-paper-card.liquid %}
-    <article id="software">
-      <a class="project" href="{{ '/lammps-js/' | relative_url }}">
-        <span class="label">Interactive demo</span>
-        <h3>lammps.js polymer simulation {% include icon.liquid name="arrow" %}</h3>
+  {% assign selected = site.data.publications | where: "featured", true %}
+  <ul class="publication-list">
+    {% for paper in selected %}
+    {% assign destination = paper.details | default: paper.pmc | default: paper.paper %}
+    <li>
+      <a href="{{ destination | relative_url }}">
+        <span>
+          <span class="paper-title">{{ paper.title }}</span>
+          <span class="venue">{{ paper.short_venue | default: paper.venue }}</span>
+        </span>
+        <span class="paper-year">{{ paper.year }}</span>
+        {% if paper.details %}{% include icon.liquid name="arrow" %}{% else %}{% include icon.liquid name="up-right" %}{% endif %}
       </a>
-      <p>{{ page.software }}</p>
-      <a class="action" href="{{ site.lammps_repo }}">lammps.js on GitHub {% include icon.liquid name="up-right" %}</a>
-    </article>
-  </div>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
+
+<section class="software" id="software">
+  <div class="heading-row">
+    <h2>Software</h2>
+    <a class="action" href="{{ '/lammps-js/' | relative_url }}">Try the simulation {% include icon.liquid name="arrow" %}</a>
+  </div>
+  {{ page.software | replace: 'PROJECT_URL', site.lammps_repo | markdownify }}
+</section>
+
 <section class="background" id="earlier-work">
   <h2>Background</h2>
   <div class="prose">{{ content }}</div>
