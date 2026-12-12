@@ -8,10 +8,20 @@ const pages = readdirSync("_site", { recursive: true }).filter(path => path.ends
 assert.ok(pages.includes("index.html"), "Missing homepage");
 const origin = new URL(read("robots.txt").match(/^Sitemap: (\S+)/m)[1]).origin;
 const sitemap = new Set(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]));
+// A branch-based Pages build once shipped only an uncompiled Sass directive.
+const css = read("assets/css/main.css");
+assert.doesNotMatch(css, /@(use|forward)\s/, "Uncompiled Sass in the deployed CSS");
+assert.match(css, /\.site-header\s*\{/, "Missing header styles");
+assert.match(css, /@media\s/, "Missing responsive styles");
+for (const [, url] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+  assert.ok(existsSync(join("_site/assets/css", url)), `Missing stylesheet asset: ${url}`);
+}
+
 const titles = new Set();
 let links = 0;
 for (const file of pages) {
   const html = read(file);
+  assert.match(html, /<link rel="stylesheet" href="\/assets\/css\/main\.css[?"]/, file);
   assert.equal(html.match(/<h1\b/g)?.length, 1, file);
   assert.doesNotMatch(html, /(?:{{|{%)/, file);
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

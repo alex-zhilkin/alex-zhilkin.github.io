@@ -83,7 +83,7 @@ a:hover { color: #12338b; }
 footer, .heading-row { flex-wrap: wrap; justify-content: space-between; }
 footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); }
 
-// Home
+/* Home */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
@@ -122,7 +122,7 @@ footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--line
 .prose code { background: #edf0f6; padding: .1rem .3rem; font-size: .9em; }
 .prose ul, .prose ol { padding-left: 1.5rem; }
 
-// Publications
+/* Publications */
 .page-header { padding-block: clamp(2.5rem, 5vw, 4rem) 2rem; }
 .year { grid-template-columns: 16% minmax(0, 1fr); padding-bottom: 3rem; }
 .year h2 { color: var(--blue); }
@@ -144,7 +144,7 @@ button { cursor: pointer; color: var(--blue); font-family: inherit; min-height: 
 .paper-figure img { max-height: 32rem; margin-inline: auto; }
 figcaption { color: var(--muted); font-size: .94rem; margin-top: 1rem; }
 
-// Simulation
+/* Simulation */
 .simulation-panel { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .sim-toolbar { flex-wrap: wrap; padding: 1rem 1.5rem; color: var(--muted); font-size: .92rem; }
 .sim-toolbar button { background: var(--blue); border-color: var(--blue); color: white; min-width: 10rem; }
