@@ -12,11 +12,6 @@ const copyFile = (src, dest) => {
 rmSync(outDir, { recursive: true, force: true });
 
 copyFile(
-  resolve(root, "node_modules/three/build/three.module.js"),
-  resolve(outDir, "three/three.module.js")
-);
-
-copyFile(
   resolve(root, "node_modules/lammps.js/dist/client.js"),
   resolve(outDir, "lammps.js/client.js")
 );
@@ -24,6 +19,11 @@ copyFile(
 copyFile(
   resolve(root, "node_modules/lammps.js/dist/cpp/lammps.js"),
   resolve(outDir, "lammps.js/cpp/lammps.js")
+);
+
+copyFile(
+  resolve(root, "node_modules/lammps.js/LICENSE"),
+  resolve(outDir, "lammps.js/LICENSE.txt")
 );
 
 console.log("Copied browser simulation dependencies to assets/vendor");

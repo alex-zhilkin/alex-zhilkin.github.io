@@ -1,99 +1,32 @@
 ---
 layout: default
 ---
-<div class="post paper-page">
-  <header class="post-header paper-header">
-    {% if page.kicker %}
-    <p class="section-kicker">{{ page.kicker }}</p>
-    {% endif %}
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.subtitle %}
-    <p class="desc">{{ page.subtitle }}</p>
-    {% endif %}
-    {% if page.authors or page.venue or page.year %}
-    <p class="paper-citation">
-      {% if page.authors %}{{ page.authors }}{% endif %}
-      {% if page.venue %}<span>{{ page.venue }}{% if page.volume %} {{ page.volume }}{% endif %}{% if page.issue %} ({{ page.issue }}){% endif %}{% if page.firstpage and page.lastpage %}, {{ page.firstpage }}–{{ page.lastpage }}{% endif %}{% if page.year %} ({{ page.year }}){% endif %}</span>{% endif %}
-    </p>
-    {% endif %}
-    <p class="pub-links paper-actions">
-      {% if page.paper %}<a href="{{ page.paper }}">Paper</a>{% endif %}
-      {% if page.doi %}<a href="https://doi.org/{{ page.doi }}">DOI</a>{% endif %}
-      {% if page.pmc %}<a href="{{ page.pmc }}">PMC</a>{% endif %}
-      {% if page.pubmed %}<a href="{{ page.pubmed }}">PubMed</a>{% endif %}
-      {% if page.arxiv %}<a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>{% endif %}
-      {% if page.code_repository %}<a href="{{ page.code_repository }}">Code repository</a>{% endif %}
-      {% if page.dataset_archive %}<a href="{{ page.dataset_archive }}">Dataset snapshot</a>{% endif %}
-      {% if page.dataset_concept_doi %}<a href="https://doi.org/{{ page.dataset_concept_doi }}">Dataset versions</a>{% endif %}
-      <a href="{{ '/assets/bib/guiding-peptide-kinetics.bib' | relative_url }}" download>Download .bib</a>
-      <button class="pub-action" type="button" data-copy-target="paper-bibtex">Copy BibTeX</button>
-      <button class="pub-action" type="button" data-copy="{{ page.doi }}">Copy DOI</button>
-    </p>
-  </header>
-
-  <article>
-    <div class="paper-grid">
-      <aside class="paper-facts" aria-label="Paper facts">
-        {% if page.status %}
-        <div>
-          <span>Status</span>
-          <strong>{{ page.status }}</strong>
-        </div>
-        {% endif %}
-        {% if page.system %}
-        <div>
-          <span>System</span>
-          <strong>{{ page.system }}</strong>
-        </div>
-        {% endif %}
-        {% if page.methods %}
-        <div>
-          <span>Methods</span>
-          <strong>{{ page.methods | join: ", " }}</strong>
-        </div>
-        {% endif %}
-      </aside>
-      <div class="editorial-body paper-body">
-        {{ content }}
-      </div>
+<article>
+  <header class="page-header paper-header">
+    <a class="action back" href="{{ '/publications/' | relative_url }}">{% include icon.liquid name="arrow" %} Publications</a>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.authors }}</p>
+    <p class="venue">{{ page.venue }} {{ page.volume }} ({{ page.issue }}), {{ page.firstpage }}–{{ page.lastpage }} ({{ page.year }})</p>
+    <div class="pub-links">
+      <a href="{{ page.pmc }}">Open full text</a>
+      <a href="{{ page.paper }}">Journal article</a>
+      <a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>
+      <a href="{{ page.code_repository }}">Code</a>
+      <a href="{{ page.dataset_archive }}">Dataset</a>
     </div>
-  </article>
-  <textarea id="paper-bibtex" class="sr-only" aria-hidden="true">@article{Zhilkin2026Guiding,
-  author = {Zhilkin, Alexander and Medaparambath, Muralika and Mendels, Dan},
-  title = {Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers},
-  journal = {Journal of Chemical Theory and Computation},
-  year = {2026},
-  volume = {22},
-  number = {9},
-  pages = {4573--4580},
-  doi = {10.1021/acs.jctc.6c00418},
-  url = {https://doi.org/10.1021/acs.jctc.6c00418}
-}</textarea>
-</div>
-<script>
-  const copyText = async (value) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(value);
-      return;
-    }
-    const fallback = document.createElement('textarea');
-    fallback.value = value;
-    fallback.setAttribute('readonly', '');
-    fallback.style.position = 'fixed';
-    fallback.style.opacity = '0';
-    document.body.appendChild(fallback);
-    fallback.select();
-    document.execCommand('copy');
-    fallback.remove();
-  };
-  document.querySelectorAll('[data-copy], [data-copy-target]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const target = button.dataset.copyTarget;
-      const value = target ? document.getElementById(target).value : button.dataset.copy;
-      await copyText(value);
-      const label = button.textContent;
-      button.textContent = 'Copied';
-      setTimeout(() => { button.textContent = label; }, 1600);
-    });
-  });
-</script>
+  </header>
+  <div class="paper-grid">
+    <aside aria-label="Cite this paper">
+      <div class="citation">
+        <h2>Cite this paper</h2>
+        <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>
+        {% if page.bibtex %}<a href="{{ page.bibtex | relative_url }}" download>Download BibTeX</a>
+        <button type="button" data-bib="{{ page.bibtex | relative_url }}" hidden>Copy BibTeX</button>{% endif %}
+        <button type="button" data-copy="{{ page.doi }}" hidden>Copy DOI</button>
+        <span role="status"></span>
+      </div>
+    </aside>
+    <div class="prose">{{ content }}</div>
+  </div>
+</article>
+<script type="module" src="{{ '/assets/js/cite.js' | relative_url }}" defer></script>

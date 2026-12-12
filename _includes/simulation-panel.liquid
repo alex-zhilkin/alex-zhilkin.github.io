@@ -3,21 +3,14 @@
   class="simulation-panel"
   data-input-url="{{ '/assets/simulations/polymer-chain.lmp' | relative_url }}"
 >
-  <div class="simulation-stage">
-    <canvas id="polymer-canvas" aria-label="Interactive polymer simulation"></canvas>
-    <div class="simulation-overlay">
-      <div class="sim-kicker">Open-source project</div>
-      <div class="sim-status-group">
-        <div class="sim-project">
-          <a href="https://github.com/lammps/lammps.js">lammps.js</a>
-          <span>browser-native molecular simulation with LAMMPS and WebAssembly</span>
-        </div>
-        <div id="sim-status" class="sim-status">Ready to start locally in your browser.</div>
-        <button id="sim-start" class="sim-start" type="button">Run simulation</button>
-      </div>
-    </div>
+  <div class="sim-toolbar">
+    <button id="sim-start" type="button" disabled>Run simulation</button>
+    <div id="sim-status" role="status">Loads about 12 MB on start</div>
   </div>
-
+  <noscript>Enable JavaScript to run this simulation.</noscript>
+  <div class="simulation-stage">
+    <canvas id="polymer-canvas" aria-label="Simulated bead-spring polymer with numerical measurements below"></canvas>
+  </div>
   <div class="simulation-metrics">
     <div class="sim-metric">
       <span class="sim-label">State</span>

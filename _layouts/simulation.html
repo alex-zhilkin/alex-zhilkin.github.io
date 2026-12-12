@@ -1,23 +1,19 @@
 ---
 layout: default
 ---
-<div class="post simulation-page">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}
-    <p class="desc">{{ page.description }}</p>
-    {% endif %}
-  </header>
-
-  <article>
-    <div class="simulation-shell">
-      <div class="simulation-copy editorial-body">
-        {{ content }}
-      </div>
-
-      {% include simulation-panel.liquid %}
-    </div>
-  </article>
+<header class="page-header">
+  <p class="eyebrow">Interactive simulation</p>
+  <h1>{{ page.title }}</h1>
+  <div class="intro">{{ content }}</div>
+</header>
+{% include simulation-panel.liquid %}
+<div class="prose explainer">
+  <h2>Reading the simulation</h2>
+  <p>The radius of gyration measures how spread out the beads are around their center of mass. The end-to-end distance measures the gap between the two blue beads at the ends of the chain. Watch for moments when the ends meet while the rest of the chain stays stretched out.</p>
+  <p>Both distances use reduced Lennard-Jones units. The state label gives a rough description of the chain’s shape.</p>
+  <div class="pub-links">
+    <a href="{{ site.lammps_repo }}">lammps.js on GitHub</a>
+    <a href="{{ '/assets/simulations/polymer-chain.lmp' | relative_url }}" download>Download LAMMPS input</a>
+  </div>
 </div>
-
-<script type="module" src="{{ '/assets/js/polymer-demo.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/polymer-demo.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -4,21 +4,10 @@ url: "https://alex-zhilkin.github.io"
 baseurl: ""
 lang: en
 
-remote_theme: alshedivat/al-folio
 plugins:
-  - jekyll-remote-theme
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jekyll-socials
-
-navbar_fixed: true
-footer_fixed: false
-search_enabled: false
-bib_search: false
-enable_progressbar: false
-enable_medium_zoom: false
-enable_navbar_social: true
 
 collections:
   papers:
@@ -33,10 +22,13 @@ author:
   scholar_userid: LKxy80oAAAAJ
   orcid: 0009-0002-7205-1387
 
-socials_in_search: false
-max_width: 930px
+lammps_repo: https://github.com/andeplane/lammps.js
 
 exclude:
+  - assets/dist
+  - scripts
+  - package.json
+  - package-lock.json
   - README.md
   - Gemfile
   - Gemfile.lock

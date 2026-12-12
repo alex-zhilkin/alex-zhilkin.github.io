@@ -4,7 +4,10 @@
   year: 2026
   status: "recent paper"
   featured: true
-  summary: "Introduces a framework for rationally modifying free-energy surfaces to control conformational transition rates, using HLDA-based collective variables derived from limited metastable-state sampling."
+  short_title: "Guiding peptide kinetics"
+  summary: "We used short simulations of Chignolin to predict which mutations would speed up unfolding and which would slow it down."
+  github: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
+  zenodo: https://zenodo.org/records/18864706
   details: "/papers/guiding-peptide-kinetics/"
   doi: "10.1021/acs.jctc.6c00418"
   paper: "https://pubs.acs.org/doi/10.1021/acs.jctc.6c00418"

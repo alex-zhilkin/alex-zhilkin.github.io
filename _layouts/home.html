@@ -1,50 +1,43 @@
 ---
 layout: default
 ---
-{% assign featured = site.data.publications | where: "featured", true | first %}
-<div class="post editorial-home">
-  <header class="post-header home-hero">
-    <div class="home-hero-main">
-      <h1 class="post-title">{{ page.title }}</h1>
-      {% if page.subtitle %}
-      <p class="desc">{{ page.subtitle }}</p>
-      {% endif %}
-      <nav class="home-actions" aria-label="Primary links">
-        <a class="home-action primary" href="{{ '/publications/' | relative_url }}">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-          <span>Publications</span>
-        </a>
-        {% if featured.details %}
-        <a class="home-action" href="{{ featured.details | relative_url }}">
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          <span>Featured paper</span>
-        </a>
-        {% endif %}
-        <a class="home-action" href="mailto:{{ site.author.email }}">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-          <span>Email</span>
-        </a>
-      </nav>
-    </div>
-    <aside class="home-snapshot" aria-label="Research snapshot">
-      <div>
-        <span>Affiliation</span>
-        <strong>Technion, Mendels Lab</strong>
-      </div>
-      <div>
-        <span>Focus</span>
-        <strong>Molecular simulation, collective variables, ML</strong>
-      </div>
-      <div>
-        <span>Software</span>
-        <strong>Scientific computing and browser-based simulation</strong>
-      </div>
-    </aside>
-  </header>
-
-  <article>
-    <div class="editorial-body">
-      {{ content }}
-    </div>
-  </article>
-</div>
+<section class="hero">
+  <div>
+    <p class="eyebrow">{{ page.subtitle }}</p>
+    <h1>{{ page.title }}</h1>
+    <div class="intro">{{ page.intro | markdownify }}</div>
+    <nav class="profiles" aria-label="Profiles">
+      <a href="https://scholar.google.com/citations?user={{ site.author.scholar_userid }}&amp;hl=en">{% include icon.liquid name="scholar" %} Google Scholar</a>
+      <a href="https://github.com/{{ site.author.github }}">{% include icon.liquid name="github" %} GitHub</a>
+      <a href="https://orcid.org/{{ site.author.orcid }}">{% include icon.liquid name="orcid" %} ORCID</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">{% include icon.liquid name="linkedin" %} LinkedIn</a>
+    </nav>
+  </div>
+  <img class="landscape" src="{{ '/assets/img/landscape.webp' | relative_url }}"
+       srcset="{{ '/assets/img/landscape-small.webp' | relative_url }} 775w, {{ '/assets/img/landscape.webp' | relative_url }} 1240w"
+       sizes="(max-width: 800px) 94vw, (max-width: 1240px) 44vw, 550px"
+       width="1240" height="844" fetchpriority="high"
+       alt="Illustration of a path over a free-energy barrier between two molecular states.">
+</section>
+<section class="work" id="research">
+  <div class="heading-row">
+    <h2>Selected work</h2>
+    <a class="action" href="{{ '/publications/' | relative_url }}">All publications {% include icon.liquid name="arrow" %}</a>
+  </div>
+  <div class="projects">
+    {% include featured-paper-card.liquid %}
+    <article id="software">
+      <a class="project" href="{{ '/lammps-js/' | relative_url }}">
+        <img src="{{ '/assets/img/polymer.webp' | relative_url }}" width="1200" height="480" alt="">
+        <span class="label">Interactive demo</span>
+        <h3>lammps.js {% include icon.liquid name="arrow" %}</h3>
+      </a>
+      <p>{{ page.software }}</p>
+      <a class="action" href="{{ site.lammps_repo }}">Source on GitHub {% include icon.liquid name="up-right" %}</a>
+    </article>
+  </div>
+</section>
+<section class="background" id="earlier-work">
+  <h2>Background</h2>
+  <div class="prose">{{ content }}</div>
+</section>

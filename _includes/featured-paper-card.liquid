@@ -1,29 +1,12 @@
-{% assign featured = site.data.publications | where: "featured", true %}
-{% if featured.size > 0 %}
-  {% for paper in featured limit: 1 %}
-  <div class="publication-card featured-publication-card inline-featured-paper">
-    <p class="pub-label">Featured Paper</p>
-    <h3>
-      {% if paper.details %}
-        <a class="pub-title-link" href="{{ paper.details | relative_url }}">{{ paper.title }}</a>
-      {% else %}
-        {{ paper.title }}
-      {% endif %}
-    </h3>
-    <p class="pub-meta">{{ paper.authors }}</p>
-    <p class="pub-venue">{{ paper.venue }}{% if paper.year %}, {{ paper.year }}{% endif %}</p>
-    {% if paper.summary %}
-    <p class="pub-summary">{{ paper.summary }}</p>
-    {% endif %}
-    <p class="pub-links">
-      {% if paper.details %}<a href="{{ paper.details | relative_url }}">Details</a>{% endif %}
-      {% if paper.paper %}<a href="{{ paper.paper }}">Paper</a>{% endif %}
-      {% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}">DOI</a>{% endif %}
-      {% if paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>{% endif %}
-      {% if paper.thesis %}<a href="{{ paper.thesis }}">Thesis</a>{% endif %}
-      {% if paper.github %}<a href="{{ paper.github }}">GitHub</a>{% endif %}
-      {% if paper.zenodo %}<a href="{{ paper.zenodo }}">Zenodo</a>{% endif %}
-    </p>
-  </div>
-  {% endfor %}
+{% assign paper = site.data.publications | where: "featured", true | first %}
+{% if paper %}
+<article>
+  <a class="project" href="{{ paper.details | default: paper.paper | relative_url }}">
+    <img src="{{ '/assets/img/contours.webp' | relative_url }}" width="1200" height="480" alt="">
+    <span class="label">Research article &nbsp;·&nbsp; {{ paper.year }}</span>
+    <h3>{{ paper.short_title | default: paper.title }} {% include icon.liquid name="arrow" %}</h3>
+  </a>
+  <p>{{ paper.summary }}</p>
+  <a class="action" href="{{ paper.paper }}">{{ paper.venue }} {% include icon.liquid name="up-right" %}</a>
+</article>
 {% endif %}
