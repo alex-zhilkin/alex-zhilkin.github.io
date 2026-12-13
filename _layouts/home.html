@@ -35,14 +35,6 @@ layout: default
   </ul>
 </section>
 
-<section class="software" id="software">
-  <div class="heading-row">
-    <h2>Software</h2>
-    <a class="action" href="{{ '/lammps-js/' | relative_url }}">Try the simulation {% include icon.liquid name="arrow" %}</a>
-  </div>
-  {{ page.software | replace: 'PROJECT_URL', site.lammps_repo | markdownify }}
-</section>
-
 <section class="background" id="earlier-work">
   <h2>Background</h2>
   <div class="prose">{{ content }}</div>

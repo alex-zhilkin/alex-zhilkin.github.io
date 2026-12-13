@@ -3,7 +3,6 @@
   <nav aria-label="Main">
     <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>About</a>
     <a href="{{ '/publications/' | relative_url }}"{% if page.layout == 'publications' %} aria-current="page"{% elsif page.layout == 'paper' %} aria-current="true"{% endif %}>Publications</a>
-    <a href="{{ '/lammps-js/' | relative_url }}"{% if page.layout == 'simulation' %} aria-current="page"{% endif %}>Simulation</a>
   </nav>
   <a class="contact" href="mailto:{{ site.author.email }}">
     <span class="email">{{ site.author.email }}</span><span class="short-email">Email</span>
