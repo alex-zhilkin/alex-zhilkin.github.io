@@ -48,6 +48,9 @@ jobs:
       - name: Check built pages, styles and simulation files
         run: node scripts/check-site.mjs
 
+      - name: Test auxetic compression and release in LAMMPS
+        run: node scripts/check-auxetic.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 

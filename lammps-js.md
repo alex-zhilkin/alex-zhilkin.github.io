@@ -1,10 +1,10 @@
 ---
 layout: simulation
-title: lammps.js
-seo_title: lammps.js | Interactive LAMMPS polymer simulation by Alex Zhilkin
-description: Run a two-dimensional polymer simulation in your browser with lammps.js and WebAssembly. Track radius of gyration and end-to-end distance as the chain moves.
+title: Auxetic network
+seo_title: Auxetic network under compression | Live LAMMPS simulation by Alex Zhilkin
+description: Compress a two-dimensional network of hinged squares in your browser. Watch it narrow and measure its effective Poisson’s ratio in a live lammps.js simulation.
 permalink: /lammps-js/
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 ---
 
-Watch a chain of 28 beads move in two dimensions. I co-authored [lammps.js]({{ site.lammps_repo }}), which runs LAMMPS locally in your browser using WebAssembly.
+Compress the network from above and below. As the squares rotate, the gaps close and the network gets **narrower**. This is the auxetic effect.

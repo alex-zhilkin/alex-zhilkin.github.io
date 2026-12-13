@@ -1,32 +1,30 @@
-<section
-  id="polymer-sim"
-  class="simulation-panel"
-  data-input-url="{{ '/assets/simulations/polymer-chain.lmp' | relative_url }}"
->
+<section class="simulation-panel" aria-label="Live LAMMPS simulation">
   <div class="sim-toolbar">
-    <button id="sim-start" type="button" disabled>Run simulation</button>
-    <div id="sim-status" role="status">Loads about 12 MB on start</div>
+    <button id="sim-start" type="button" disabled>Compress</button>
+    <button id="sim-reset" type="button" disabled>Reset</button>
+    <div id="sim-status" role="status">Ready · 12 MB on first run</div>
   </div>
   <noscript>Enable JavaScript to run this simulation.</noscript>
   <div class="simulation-stage">
-    <canvas id="polymer-canvas" aria-label="Simulated bead-spring polymer with numerical measurements below"></canvas>
+    <canvas id="network" aria-label="Hinged squares between two moving plates. Dashed lines show the original dimensions. Measurements follow."></canvas>
+  </div>
+  <div class="sim-control">
+    <label for="compression">Target compression</label>
+    <input type="range" id="compression" min="0" max="18" step="0.1" value="0" disabled>
+    <span id="sim-target">0.0%</span>
   </div>
   <div class="simulation-metrics">
-    <div class="sim-metric">
-      <span class="sim-label">State</span>
-      <span id="sim-state" class="sim-value">Not started</span>
+    <div>
+      <span class="sim-label">Height change</span>
+      <span id="sim-height" class="sim-value">0.0%</span>
     </div>
-    <div class="sim-metric">
-      <span class="sim-label">Radius of gyration</span>
-      <span id="sim-rg" class="sim-value">--</span>
+    <div>
+      <span class="sim-label">Width change</span>
+      <span id="sim-width" class="sim-value">0.0%</span>
     </div>
-    <div class="sim-metric">
-      <span class="sim-label">End-to-end</span>
-      <span id="sim-e2e" class="sim-value">--</span>
-    </div>
-    <div class="sim-metric">
-      <span class="sim-label">Timestep</span>
-      <span id="sim-step" class="sim-value">--</span>
+    <div>
+      <span class="sim-label">Poisson’s ratio</span>
+      <span id="sim-ratio" class="sim-value">—</span>
     </div>
   </div>
 </section>

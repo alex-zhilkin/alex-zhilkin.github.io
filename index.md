@@ -16,5 +16,5 @@ My earlier research focused on [Bayesian network structure discovery]({{ '/publi
 
 Before the Technion, I completed an MSc in Theoretical and Computational Methods at the University of Helsinki. I also have around 10 years of software engineering experience, including technical leadership on a game development project at Netflix. That background shapes my interest in methods that are mathematically grounded and practical enough to become real tools.
 
-I also co-authored [lammps.js]({{ site.lammps_repo }}), which powers this [interactive polymer simulation]({{ '/lammps-js/' | relative_url }}).
+I also co-authored [lammps.js]({{ site.lammps_repo }}), which powers this [interactive simulation of an auxetic network]({{ '/lammps-js/' | relative_url }}).
 {: #software}

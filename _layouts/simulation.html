@@ -2,17 +2,20 @@
 layout: default
 ---
 <header class="page-header">
-  <h1>Polymer simulation</h1>
+  <h1>{{ page.title }}</h1>
   <div class="intro">{{ content }}</div>
 </header>
 {% include simulation-panel.liquid %}
 <div class="prose explainer">
-  <h2>Reading the simulation</h2>
-  <p>The radius of gyration measures how spread out the beads are around their center of mass. The end-to-end distance measures the gap between the two blue beads at the ends of the chain. Watch for moments when the ends meet while the rest of the chain stays stretched out.</p>
-  <p>Both distances use reduced Lennard-Jones units. The state label gives a rough description of the chain’s shape.</p>
+  <h2>Why does it get narrower?</h2>
+  <p>Each square shares its corners with its neighbours. When one turns clockwise, the next turns anticlockwise. This closes the gaps in both directions. Only the top and bottom hinges are driven vertically. All hinges are free to move sideways.</p>
+  <p>The dashed lines mark the original size. The effective Poisson’s ratio is the negative of the fractional width change divided by the fractional height change. If both shrink by the same percentage, the ratio is −1. The readout starts at 1% compression to avoid dividing by a nearly zero strain.</p>
+  <h2>About the model</h2>
+  <p>This is a spring model of the <a href="https://doi.org/10.1023/A:1006781224002">rotating squares described by Grima and Evans</a>. Springs along the edges and diagonals keep each square nearly rigid. Damping lets the lattice settle after each movement. The model omits contact between tiles and stops before they touch.</p>
+  <p>I co-authored <a href="{{ site.lammps_repo }}">lammps.js</a>, which runs the simulation locally in your browser using WebAssembly. The first run loads about 12 MB.</p>
   <div class="pub-links">
+    <a href="{{ '/assets/vendor/auxetic.lmp' | relative_url }}" download>Download LAMMPS input</a>
     <a href="{{ site.lammps_repo }}">lammps.js on GitHub</a>
-    <a href="{{ '/assets/simulations/polymer-chain.lmp' | relative_url }}" download>Download LAMMPS input</a>
   </div>
 </div>
-<script type="module" src="{{ '/assets/js/polymer-demo.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script type="module" src="{{ '/assets/js/auxetic-demo.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
