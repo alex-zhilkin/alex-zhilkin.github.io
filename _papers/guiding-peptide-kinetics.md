@@ -1,19 +1,23 @@
 ---
 layout: paper
 title: Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers
-subtitle: A CV-FEST and HLDA framework for estimating mutation-dependent changes in peptide conformational kinetics from metastable-state simulations.
+subtitle: Chignolin (CLN025) unfolding kinetics from short molecular dynamics simulations using CV-FEST and HLDA, with code, PLUMED inputs and raw trajectories.
+reader_question: What can short simulations tell us about Chignolin unfolding?
+reader_summary: In CLN025, a Chignolin variant, a score derived from wild-type simulations tracked the average effect of mutations at each residue. Across individual variants, the separation between folded and unfolded states also correlated with changes in unfolding time.
 bibtex: /assets/bib/guiding-peptide-kinetics.bib
 authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
 venue: Journal of Chemical Theory and Computation
 year: 2026
 date: 2026-04-20
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 volume: 22
 issue: 9
 firstpage: 4573
 lastpage: 4580
 status: recent paper
-system: Chignolin point mutations
+system: Chignolin (CLN025) point mutations
+trajectory_index: https://doi.org/10.5281/zenodo.21933093
+plumed_inputs: https://doi.org/10.5281/zenodo.18866322
 methods:
   - CV-FEST
   - HLDA
@@ -38,10 +42,6 @@ abstract: >-
   While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a framework to rationally reshape this landscape in order to control conformational transition rates, built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, and validate it on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable basins, requiring only limited sampling within each basin. Notably, the HLDA CV derived solely from the wild-type system already provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, we find that the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that kinetic effects of point mutations can be inferred from minimal local sampling, providing a practical route for guiding the engineering of transition rates without exhaustive simulations or large training data sets.
 ---
 
-<div class="key-result" markdown="1">
-**Key result.** A collective variable learned from short wild-type simulations predicts which Chignolin mutations will accelerate or slow conformational transitions.
-</div>
-
 ## Overview
 
 This work studies whether mutation-dependent peptide kinetics can be estimated without exhaustively simulating transition events for every candidate mutation. The approach uses molecular dynamics trajectories sampled within folded and unfolded metastable states to construct a collective variable that captures kinetic sensitivity.
@@ -49,22 +49,23 @@ This work studies whether mutation-dependent peptide kinetics can be estimated w
 The collective variable is constructed with Harmonic Linear Discriminant Analysis (HLDA) and used within the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework. The central assumption is that local fluctuations inside metastable states contain information about the free-energy barrier separating those states.
 
 ## Results
+{: #results }
 
-For Chignolin point mutations, the HLDA collective variable derived from the wild-type system produces residue-level scores that identify positions where mutations are expected to accelerate or slow conformational transitions.
+The paper reports two comparisons. [Figure 2a]({{ page.pmc }}#fig2) compares residue averages (Pearson’s r = 0.96 at a first-passage threshold of 0.38). [Figure 3a]({{ page.pmc }}#fig3) compares individual variants (r = −0.68 at 0.36). The plots below illustrate the two analyses. For the exact data selections and reported statistics, see the published panels.
 
-The leading HLDA eigenvalue, which measures one-dimensional statistical separation between folded and unfolded ensembles, also correlates with transition rates across mutations. This makes it a compact descriptor of mutation-dependent kinetic behavior.
+[Download the reported correlations and thresholds (CSV)]({{ '/assets/data/chignolin-reported-correlations.csv' | relative_url }}) · [Browse the analysis notebooks](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics/tree/main/src/paper_plots)
 
 <figure class="paper-figure">
   <img loading="lazy" decoding="async" src="{{ '/assets/img/mfpt-lambda-corr-scatter.png' | relative_url }}" alt="Scatter plot showing the correlation between HLDA lambda and mutation-dependent mean first passage time ratios.">
   <figcaption>
-    HLDA λ compared with the logarithm of mutant-to-wild-type mean first passage time ratios. The correlation indicates that the one-dimensional HLDA separation captures mutation-dependent changes in conformational kinetics.
+    <strong>Individual variants.</strong> The horizontal axis shows how well the collective variable separates folded and unfolded states. The vertical axis shows the log of the wild-type unfolding mean first-passage time (MFPT) divided by the variant’s MFPT. Positive values indicate faster unfolding in the variant.
   </figcaption>
 </figure>
 
 <figure class="paper-figure">
-  <img loading="lazy" decoding="async" src="{{ '/assets/img/mean-residue-weight-scatter-plot.png' | relative_url }}" alt="Scatter plot showing residue-level wild-type HLDA scores against mean mutant-to-wild-type mean first passage time ratios.">
+  <img loading="lazy" decoding="async" src="{{ '/assets/img/mean-residue-weight-scatter-plot.png' | relative_url }}" alt="Wild-type HLDA score for each residue versus the mean log ratio of wild-type to mutant unfolding times.">
   <figcaption>
-    Wild-type HLDA residue scores compared with mean mutation effects on transition times. The trend suggests that the wild-type collective variable contains positional information about kinetic sensitivity.
+    <strong>Residue averages.</strong> Each point represents one position in CLN025. The vertical axis averages the log ratios over the substitutions studied at that position, so a single point can represent several variants.
   </figcaption>
 </figure>
 
@@ -92,7 +93,9 @@ That connects three things that are often treated separately:
 - [arXiv preprint](https://arxiv.org/abs/2602.19936)
 - [DOI](https://doi.org/10.1021/acs.jctc.6c00418)
 - [Code repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics)
-- [Dataset snapshot](https://zenodo.org/records/18864706) — version DOI: 10.5281/zenodo.18864706
+- [Code and processed data, v1.0](https://zenodo.org/records/18864706) — analysis notebooks, inputs and archived results
+- [Raw molecular dynamics trajectories]({{ page.trajectory_index }}) — index, checksums and links to the eight component archives
+- [PLUMED files for CLN025]({{ page.plumed_inputs }}) — HLDA collective variables for the Chignolin variants
 - [Dataset archive family](https://doi.org/10.5281/zenodo.18864705) — concept DOI: 10.5281/zenodo.18864705
 
 ## Reproduction instructions

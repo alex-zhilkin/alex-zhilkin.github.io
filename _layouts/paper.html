@@ -7,11 +7,13 @@ layout: default
     <p>{{ page.authors }}</p>
     <p class="venue">{{ page.venue }} {{ page.volume }} ({{ page.issue }}), {{ page.firstpage }}–{{ page.lastpage }} ({{ page.year }})</p>
     <div class="pub-links">
-      <a href="{{ page.pmc }}">Open full text</a>
-      <a href="{{ page.paper }}">Journal article</a>
+      <a href="{{ page.paper }}">Read at ACS</a>
+      <a href="{{ page.pmc }}">PubMed Central</a>
       <a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>
       <a href="{{ page.code_repository }}">Code</a>
-      <a href="{{ page.dataset_archive }}">Dataset</a>
+      <a href="{{ page.dataset_archive }}">Code archive</a>
+      {% if page.trajectory_index %}<a href="{{ page.trajectory_index }}">Raw trajectories</a>{% endif %}
+      {% if page.plumed_inputs %}<a href="{{ page.plumed_inputs }}">PLUMED files</a>{% endif %}
     </div>
   </header>
   <aside class="citation" aria-label="Cite this paper">
@@ -22,6 +24,13 @@ layout: default
     <span role="status"></span>
   </aside>
   <div class="prose">
+    {% if page.reader_question %}
+    <div class="key-result">
+      <strong>{{ page.reader_question | escape }}</strong>
+      {{ page.reader_summary | escape }}
+      <a href="#results">See the figures</a>
+    </div>
+    {% endif %}
     <h2 id="abstract">Abstract</h2>
     <p>{{ page.abstract | escape }}</p>
     {{ content }}
