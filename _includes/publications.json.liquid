@@ -20,7 +20,8 @@
           "@id": "{% if paper.details %}{{ paper.details | absolute_url }}#article{% else %}{{ canonical }}#{{ paper.slug }}{% endif %}",
           "name": {{ paper.title | jsonify }},
           "author": {% include authors.json.liquid names=paper.authors %},
-          "datePublished": "{{ paper.year }}",
+          "datePublished": "{{ paper.preprint_date | default: paper.year }}",
+          {% if paper.preprint_date %}"creativeWorkStatus": "Preprint",{% endif %}
           "description": {{ paper.summary | jsonify }},
           {% if paper.doi %}"identifier": "https://doi.org/{{ paper.doi }}",{% endif %}
           {% if paper.arxiv %}"sameAs": "https://arxiv.org/abs/{{ paper.arxiv }}",{% endif %}

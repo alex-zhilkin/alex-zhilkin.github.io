@@ -1,3 +1,17 @@
+- title: "Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations"
+  authors: "Dan Mendels, Alexander Zhilkin, Liad Habot"
+  venue: "bioRxiv preprint"
+  year: 2026
+  preprint_date: "2026-12-16"
+  slug: mt-dg
+  featured: true
+  summary: "MT-dG predicts folding free energies from short molecular dynamics simulations. For CLN025 and 37 point mutants, splitting 200 ns per peptide across ten temperatures raised the mean predictive R² from 0.476 to 0.737."
+  paper: https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1
+  doi: "10.64898/2026.12.15.774273"
+  pdf: https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1.full.pdf
+  github: https://github.com/MendelsResearchGroup/mt-dg
+  bibtex: /assets/bib/mt-dg.bib
+
 - title: "Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers"
   authors: "Alexander Zhilkin, Muralika Medaparambath, Dan Mendels"
   venue: "Journal of Chemical Theory and Computation"

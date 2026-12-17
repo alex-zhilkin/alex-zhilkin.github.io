@@ -23,7 +23,7 @@ layout: default
         {% if paper.details %}<a href="{{ paper.details | relative_url }}">Overview</a>{% endif %}
         {% if paper.pmc %}<a href="{{ paper.pmc }}">Open full text</a>{% endif %}
         {% if paper.pdf %}<a href="{{ paper.pdf }}">Full text (PDF)</a>{% endif %}
-        {% if paper.paper %}<a href="{{ paper.paper }}">{% if paper.doi %}Journal{% else %}Proceedings{% endif %}</a>{% endif %}
+        {% if paper.paper %}<a href="{{ paper.paper }}">{% if paper.preprint_date %}Preprint{% elsif paper.doi %}Journal{% else %}Proceedings{% endif %}</a>{% endif %}
         {% if paper.doi %}<a href="https://doi.org/{{ paper.doi }}">DOI</a>{% endif %}
         {% if paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>{% endif %}
         {% if paper.record %}<a href="{{ paper.record }}">University record</a>{% endif %}
