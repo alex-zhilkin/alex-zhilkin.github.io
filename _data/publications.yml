@@ -1,9 +1,10 @@
 - title: "Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations"
-  authors: "Dan Mendels, Alexander Zhilkin, Liad Habot"
+  authors: "Alexander Zhilkin, Liad Habot, Dan Mendels"
   venue: "bioRxiv preprint"
   year: 2026
   preprint_date: "2026-12-16"
   slug: mt-dg
+  details: "/papers/mt-dg/"
   featured: true
   summary: "MT-dG predicts folding free energies from short molecular dynamics simulations. For CLN025 and 37 point mutants, splitting 200 ns per peptide across ten temperatures raised the mean predictive R² from 0.476 to 0.737."
   paper: https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1
@@ -33,6 +34,8 @@
   venue: "Journal of Chemical Information and Modeling"
   year: 2026
   slug: collective-variable-guided-engineering
+  details: "/papers/collective-variable-guided-engineering/"
+  github: https://github.com/MendelsResearchGroup/CV-guided-FES-engineering
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13418176/
   bibtex: /assets/bib/collective-variable-guided-engineering.bib
   featured: true
@@ -44,6 +47,7 @@
 - title: "Scaling Up Bayesian DAG Sampling"
   authors: "Daniele Nikzad, Alexander Zhilkin, Juha Harviainen, Jack Kuipers, Giusi Moffa, Mikko Koivisto"
   slug: scaling-up-bayesian-dag-sampling
+  details: "/papers/scaling-up-bayesian-dag-sampling/"
   pdf: https://raw.githubusercontent.com/mlresearch/v337/main/assets/nikzad26a/nikzad26a.pdf
   venue: "42nd Conference on Uncertainty in Artificial Intelligence (UAI), PMLR 337, 4949–4971"
   year: 2026
@@ -60,6 +64,7 @@
   venue: "Master's thesis, University of Helsinki"
   year: 2025
   slug: bayesian-networks
+  details: "/papers/bayesian-networks/"
   record: https://hdl.handle.net/10138/593085
   bibtex: /assets/bib/bayesian-networks.bib
   featured: false

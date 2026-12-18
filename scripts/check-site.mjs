@@ -50,10 +50,25 @@ for (const file of pages) {
     for (const { item } of items) {
       assert.ok(html.includes(item.name), item.name);
       assert.ok(item.author.some(author => author["@id"] === person["@id"]), item.name);
+      const target = new URL(item.url);
+      assert.equal(target.origin, origin, item.name);
+      const detail = read(target.pathname + "index.html");
+      const records = JSON.parse(detail.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+      const work = records.find(node => node["@id"] === item["@id"]);
+      assert.equal(work?.name, item.name, item.url);
+      assert.deepEqual(work.author, item.author, item.url);
+      assert.equal(work["@type"], item["@type"], item.url);
     }
   }
-  if (entity["@type"] === "ScholarlyArticle") {
-    assert.equal(html.match(/name="citation_author"/g).length, entity.author.length);
+  if (["ScholarlyArticle", "Thesis"].includes(entity["@type"])) {
+    const authors = entity.author.map(a => a["@id"] === person["@id"] ? person.name : a.name);
+    const tags = Array.from(html.matchAll(/name="citation_author" content="([^"]+)"/g), m => m[1]);
+    assert.deepEqual(tags, authors, file);
+    assert.ok(html.includes(`<p>${authors.join(", ")}</p>`), file);
+    const bib = read(html.match(/data-bib="([^"]+)"/)[1]);
+    const names = bib.match(/author\s*=\s*\{([^}]+)\}/i)[1].split(/\s+and\s+/);
+    assert.deepEqual(names.map(name => name.split(", ").reverse().join(" ")), authors, file);
+    assert.doesNotMatch(html, /name="citation_[^"]+" content=""/, file);
     assert.ok(html.includes(`name="citation_title" content="${title}"`), file);
     assert.ok(entity.abstract && html.includes('id="abstract"'), file);
   }

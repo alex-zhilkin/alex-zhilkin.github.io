@@ -1,26 +1,33 @@
 ---
 layout: default
 ---
+{% assign work = site.data.publications | where: "details", page.url | first %}
 <article>
   <header class="page-header paper-header">
     <h1>{{ page.title }}</h1>
-    <p>{{ page.authors }}</p>
-    <p class="venue">{{ page.venue }} {{ page.volume }} ({{ page.issue }}), {{ page.firstpage }}–{{ page.lastpage }} ({{ page.year }})</p>
+    <p>{{ work.authors }}</p>
+    <p class="venue">
+      {{ work.venue }}{% if page.issue %} {{ page.volume }} ({{ page.issue }}), {{ page.firstpage }}–{{ page.lastpage }}{% endif %}
+      ({% if page.preprint %}{{ work.preprint_date | date: "%-d %B %Y" }}{% else %}{{ work.year }}{% endif %})
+    </p>
     <div class="pub-links">
-      <a href="{{ page.paper }}">Read at ACS</a>
-      <a href="{{ page.pmc }}">PubMed Central</a>
-      <a href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>
-      <a href="{{ page.code_repository }}">Code</a>
-      <a href="{{ page.dataset_archive }}">Code archive</a>
+      {% if work.paper %}<a href="{{ work.paper }}">{% if page.preprint %}Read on bioRxiv{% elsif page.conference %}Proceedings{% else %}Read at ACS{% endif %}</a>{% endif %}
+      {% if work.record %}<a href="{{ work.record }}">University record</a>{% endif %}
+      {% assign pdf = work.pdf | default: work.thesis %}
+      {% if pdf %}<a href="{{ pdf }}">Full text (PDF)</a>{% endif %}
+      {% if work.pmc %}<a href="{{ work.pmc }}">PubMed Central</a>{% endif %}
+      {% if work.arxiv %}<a href="https://arxiv.org/abs/{{ work.arxiv }}">arXiv</a>{% endif %}
+      {% if work.github %}<a href="{{ work.github }}">Code</a>{% endif %}
+      {% if page.dataset_archive %}<a href="{{ page.dataset_archive }}">Code archive</a>{% endif %}
       {% if page.trajectory_index %}<a href="{{ page.trajectory_index }}">Raw trajectories</a>{% endif %}
       {% if page.plumed_inputs %}<a href="{{ page.plumed_inputs }}">PLUMED files</a>{% endif %}
     </div>
   </header>
   <aside class="citation" aria-label="Cite this paper">
-    <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>
-    {% if page.bibtex %}<a href="{{ page.bibtex | relative_url }}" download>Download BibTeX</a>
-    <button type="button" data-bib="{{ page.bibtex | relative_url }}" hidden>Copy BibTeX</button>{% endif %}
-    <button type="button" data-copy="{{ page.doi }}" hidden>Copy DOI</button>
+    {% if work.doi %}<a href="https://doi.org/{{ work.doi }}">{{ work.doi }}</a>{% endif %}
+    {% if work.bibtex %}<a href="{{ work.bibtex | relative_url }}" download>Download BibTeX</a>
+    <button type="button" data-bib="{{ work.bibtex | relative_url }}" hidden>Copy BibTeX</button>{% endif %}
+    {% if work.doi %}<button type="button" data-copy="{{ work.doi }}" hidden>Copy DOI</button>{% endif %}
     <span role="status"></span>
   </aside>
   <div class="prose">
@@ -32,7 +39,10 @@ layout: default
     </div>
     {% endif %}
     <h2 id="abstract">Abstract</h2>
-    <p>{{ page.abstract | escape }}</p>
+    {{ page.abstract | escape | markdownify }}
+    {% if page.license %}
+    <p class="venue">Abstract from <a href="{{ work.pmc | default: work.paper | default: work.record }}">{{ work.venue }}</a> · <a href="{{ page.license }}">CC BY 4.0</a></p>
+    {% endif %}
     {{ content }}
   </div>
 </article>

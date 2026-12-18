@@ -1,5 +1,6 @@
 {% assign home = '/' | absolute_url %}
 {% assign canonical = page.url | replace: 'index.html', '' | absolute_url %}
+{% if page.layout == "paper" %}{% assign work = site.data.publications | where: "details", page.url | first %}{% endif %}
 {% assign seo_title = page.seo_title | default: page.title | default: site.title %}
 {% assign description = page.description | default: page.subtitle | default: site.description | strip_html | normalize_whitespace %}
 {% assign preview = page.og_image | default: '/assets/img/alexander-zhilkin.png' | absolute_url %}
@@ -7,7 +8,7 @@
 
 <title>{{ seo_title | escape }}</title>
 <meta name="description" content="{{ description | escape }}">
-<meta name="author" content="{{ page.authors | default: site.author.full_name | escape }}">
+<meta name="author" content="{{ work.authors | default: site.author.full_name | escape }}">
 <link rel="canonical" href="{{ canonical }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:type" content="{% if page.layout == 'paper' %}article{% elsif page.layout == 'home' %}profile{% else %}website{% endif %}">
@@ -28,20 +29,27 @@
 <meta name="citation_title" content="{{ page.title | escape }}">
 <meta name="citation_abstract_html_url" content="{{ canonical }}">
 <meta name="citation_language" content="en">
-{% assign authors = page.authors | split: ", " %}
+{% assign authors = work.authors | split: ", " %}
 {% for author in authors %}
 <meta name="citation_author" content="{{ author | escape }}">
 {% endfor %}
 <meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">
-<meta name="citation_journal_title" content="{{ page.venue | escape }}">
-<meta name="citation_volume" content="{{ page.volume }}">
-<meta name="citation_issue" content="{{ page.issue }}">
-<meta name="citation_firstpage" content="{{ page.firstpage }}">
-<meta name="citation_lastpage" content="{{ page.lastpage }}">
-<meta name="citation_doi" content="{{ page.doi }}">
-<meta name="citation_pmid" content="{{ page.pmid }}">
-<meta name="citation_pmcid" content="{{ page.pmcid }}">
-<link rel="alternate" type="application/x-bibtex" href="{{ page.bibtex | absolute_url }}" title="BibTeX">
+{% if page.institution %}
+<meta name="citation_dissertation_institution" content="{{ page.institution | escape }}">
+{% elsif page.conference %}
+<meta name="citation_conference_title" content="{{ page.conference | escape }}">
+<meta name="citation_publisher" content="PMLR">
+{% else %}
+<meta name="citation_journal_title" content="{{ page.preprint | default: work.venue | escape }}">
+{% endif %}
+{% if page.volume %}<meta name="citation_volume" content="{{ page.volume }}">{% endif %}
+{% if page.issue %}<meta name="citation_issue" content="{{ page.issue }}">{% endif %}
+{% if page.firstpage %}<meta name="citation_firstpage" content="{{ page.firstpage }}">{% endif %}
+{% if page.lastpage %}<meta name="citation_lastpage" content="{{ page.lastpage }}">{% endif %}
+{% if work.doi %}<meta name="citation_doi" content="{{ work.doi }}">{% endif %}
+{% if page.pmid %}<meta name="citation_pmid" content="{{ page.pmid }}">{% endif %}
+{% if page.pmcid %}<meta name="citation_pmcid" content="{{ page.pmcid }}">{% endif %}
+<link rel="alternate" type="application/x-bibtex" href="{{ work.bibtex | absolute_url }}" title="BibTeX">
 {% endif %}
 
 <script type="application/ld+json">

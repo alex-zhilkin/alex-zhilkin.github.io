@@ -1,5 +1,5 @@
 {
-  "@type": "ScholarlyArticle",
+  "@type": "{% if work.thesis %}Thesis{% else %}ScholarlyArticle{% endif %}",
   "@id": "{{ canonical }}#article",
   "name": {{ page.title | jsonify }},
   "headline": {{ page.title | jsonify }},
@@ -10,24 +10,52 @@
   "url": {{ canonical | jsonify }},
   "mainEntityOfPage": {{ canonical | jsonify }},
   "image": {{ preview | jsonify }},
-  "author": {% include authors.json.liquid names=page.authors %},
+  "author": {% include authors.json.liquid names=work.authors %},
+  {% if page.license %}"license": {{ page.license | jsonify }},{% endif %}
+  {% if work.doi %}
   "identifier": [
-    { "@type": "PropertyValue", "propertyID": "DOI", "value": {{ page.doi | jsonify }} },
-    { "@type": "PropertyValue", "propertyID": "arXiv", "value": {{ page.arxiv | jsonify }} },
-    { "@type": "PropertyValue", "propertyID": "PMCID", "value": {{ page.pmcid | jsonify }} },
-    { "@type": "PropertyValue", "propertyID": "PMID", "value": {{ page.pmid | jsonify }} }
+    { "@type": "PropertyValue", "propertyID": "DOI", "value": {{ work.doi | jsonify }} }
+    {% if work.arxiv %}, { "@type": "PropertyValue", "propertyID": "arXiv", "value": {{ work.arxiv | jsonify }} }{% endif %}
+    {% if page.pmcid %}, { "@type": "PropertyValue", "propertyID": "PMCID", "value": {{ page.pmcid | jsonify }} }{% endif %}
+    {% if page.pmid %}, { "@type": "PropertyValue", "propertyID": "PMID", "value": {{ page.pmid | jsonify }} }{% endif %}
   ],
+  {% elsif work.arxiv %}
+  "identifier": "https://arxiv.org/abs/{{ work.arxiv }}",
+  {% elsif work.record %}
+  "identifier": {{ work.record | jsonify }},
+  {% endif %}
+  {% if page.institution %}
+  "thesisDegree": "Master's degree",
+  "provider": { "@type": "CollegeOrUniversity", "name": {{ page.institution | jsonify }} },
+  {% elsif page.preprint %}
+  "creativeWorkStatus": "Preprint",
+  "isPartOf": { "@type": "Collection", "name": {{ page.preprint | jsonify }} },
+  {% elsif page.conference %}
+  "isPartOf": {
+    "@type": "PublicationVolume",
+    "name": {{ page.conference | jsonify }},
+    "volumeNumber": {{ page.volume | jsonify }},
+    "isPartOf": { "@type": "CreativeWorkSeries", "name": "Proceedings of Machine Learning Research" }
+  },
+  {% else %}
   "isPartOf": {
     "@type": "PublicationIssue",
     "issueNumber": {{ page.issue | jsonify }},
     "isPartOf": {
       "@type": "PublicationVolume",
       "volumeNumber": {{ page.volume | jsonify }},
-      "isPartOf": { "@type": "Periodical", "name": {{ page.venue | jsonify }} }
+      "isPartOf": { "@type": "Periodical", "name": {{ work.venue | jsonify }} }
     }
   },
-  "pagination": "{{ page.firstpage }}-{{ page.lastpage }}",
-  "sameAs": ["https://doi.org/{{ page.doi }}", "{{ page.paper }}", "https://arxiv.org/abs/{{ page.arxiv }}", "{{ page.pmc }}", "{{ page.pubmed }}"]
+  {% endif %}
+  {% if page.firstpage %}"pagination": "{{ page.firstpage }}-{{ page.lastpage }}",{% endif %}
+  "sameAs": [
+    {{ work.paper | default: work.record | jsonify }}
+    {% if work.doi %}, "https://doi.org/{{ work.doi }}"{% endif %}
+    {% if work.arxiv %}, "https://arxiv.org/abs/{{ work.arxiv }}"{% endif %}
+    {% if work.pmc %}, {{ work.pmc | jsonify }}{% endif %}
+    {% if page.pubmed %}, {{ page.pubmed | jsonify }}{% endif %}
+  ]
 }
 {% if page.code_repository %},
 {
