@@ -98,7 +98,11 @@ That connects three things that are often treated separately:
 - [PLUMED files for CLN025]({{ page.plumed_inputs }}) — HLDA collective variables for the Chignolin variants
 - [Dataset archive family](https://doi.org/10.5281/zenodo.18864705) — concept DOI: 10.5281/zenodo.18864705
 
-## Try the wild-type example
+## PLUMED inputs for all 38 systems
+
+[Download the full HLDA input collection (ZIP)]({{ '/assets/data/chignolin-plumed-hlda-38.zip' | relative_url }}) for wild type and all 37 mutants listed in [Table S1 and its continuation](https://doi.org/10.1021/acs.jctc.6c00418.s001). Each folder pairs the PLUMED input with its reference structure. The ZIP includes a checker, expected single-frame results and the original templates. The README documents three atom-range adjustments in the runnable copies.
+
+### Try the wild-type example
 
 [Download the one-frame PLUMED example (ZIP)]({{ '/assets/data/chignolin-plumed-wt.zip' | relative_url }}). With PLUMED installed, unzip the folder and follow the README to evaluate the collective variable on a single CLN025 reference frame. The example includes the expected output so you can check your setup. Estimating unfolding times requires the full analysis.
 
