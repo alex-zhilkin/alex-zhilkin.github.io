@@ -119,6 +119,23 @@ footer { margin-top: 4.25rem; border-top: 1px solid var(--rule); padding: 1.25re
 .prose h3 { margin: 1.75rem 0 .75rem; }
 .prose code { background: var(--wash); padding: .1rem .3rem; font-size: .9em; }
 .prose ul, .prose ol { padding-left: 1.35rem; }
+.mt-dg-results {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: clamp(.875rem, 2.5vw, 1rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.mt-dg-results :is(th, td) {
+  padding: .7rem clamp(.3rem, 1.5vw, .8rem);
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+.mt-dg-results th { color: var(--navy); background: var(--wash); }
+.mt-dg-results :is(th, td):first-child { text-align: left; width: 48%; }
+.mt-dg-results :is(th, td):nth-child(2) { width: 18%; }
+.mt-dg-results td:not(:first-child) { white-space: nowrap; }
 
 /* Publication archive and articles */
 .year {
