@@ -10,13 +10,14 @@ abstract: |-
   Free-energy differences between conformational states govern biomolecular stability and functionality, yet their accurate estimation often requires extensive conformational sampling. Here, we investigate whether exploiting conformational fluctuations sampled by short molecular dynamics (MD) trajectories across multiple temperatures can improve the accuracy and data efficiency of free-energy predictions. We introduce MT-dG, a machine learning framework that learns representations of molecular conformations from unlabeled trajectory frames and relates their fluctuations to reference free-energy differences. Using the peptide CLN025 and its 37 point mutants as a test case, we demonstrate that incorporating information from short MD trajectories substantially improves predictions of folding stability relative to those based on static structures alone. Distributing a fixed simulation budget of 200 ns per peptide across ten temperatures further increased the mean predictive R² from 0.476 to 0.737, even when training labels were available only at the target temperature. Without large-scale pretraining on other proteins, MT-dG achieved the lowest observed mean absolute error across three benchmark comparisons with established stability predictors. These findings highlight the potential of exploiting the temperature dependence of conformational fluctuations for data-efficient free-energy prediction and the rational design of biomolecules with targeted relative conformational stabilities.
 ---
 
-## Does sampling at several temperatures improve predictions of peptide folding stability?
+## Folding free energies at a fixed simulation budget
+{: #results }
 
-For CLN025 and 37 point mutants, it did. Splitting **200 ns of molecular dynamics per peptide** across ten temperatures reduced the mean absolute error in predicted folding free energy by **31%**, from 1.655 to 1.147 kJ/mol. We trained both models using free-energy labels at the target temperature alone.
+For CLN025 and 37 point mutants, we compared two ways of allocating 200 ns of molecular dynamics per peptide. Distributing the simulation time across ten temperatures reduced the mean absolute error in predicted folding free energy from 1.655 to 1.147 kJ/mol (31%) relative to sampling only at the target temperature.
 
-### What changed when the simulation budget stayed fixed?
+### Sampling and evaluation
 
-MT-dG learns from how a peptide’s shape fluctuates during short simulations. We compared two ways of spending the same simulation time with the same predictor. One used ten pairs of trajectories at the target temperature. The other used one pair at each of ten temperatures from 340 to 520 K. In each pair, one trajectory started folded and the other extended.
+We used the same predictor and provided training labels only at the target temperature. The single-temperature model used ten pairs of trajectories at that temperature. The multitemperature model used one pair at each of ten temperatures from 340 to 520 K. In each pair, one trajectory started from a folded conformation and the other from an extended conformation.
 
 | Input per peptide | Mean R² | Mean absolute error (kJ/mol) |
 |---|---:|---:|
@@ -27,12 +28,12 @@ MT-dG learns from how a peptide’s shape fluctuates during short simulations. W
 
 For [Figure 2a–b of the bioRxiv preprint](https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1), we held out each test mutant across all ten temperatures. We scored predictions across held-out peptides at each temperature, then averaged the scores across temperatures. The reference values come from simulations of one peptide family. Performance on unrelated proteins remains an open question.
 
-### Where can I find the MT-dG code and benchmark data?
+### Code and benchmark data
 
 - [Figure notebook](https://github.com/MendelsResearchGroup/mt-dg/blob/main/evaluation/paper_figures.ipynb) covers the paper figures and Table 1, with a worked example at 340 K.
 - [Evaluation data](https://github.com/MendelsResearchGroup/mt-dg/tree/main/evaluation/data) include the reference values and held-out predictions.
 - [Model inputs and weights](https://github.com/MendelsResearchGroup/mt-dg/releases/tag/paper-inputs-v1) include `multi.zip` for the ten-temperature model and one archive per target temperature for the single-temperature comparison. The [data notes](https://github.com/MendelsResearchGroup/mt-dg/blob/main/data/README.md) describe the descriptors and checksums.
 
-### How does MT-dG relate to the other CLN025 studies?
+### Related work on CLN025
 
 MT-dG estimates the free-energy difference between folded and unfolded states. [Medaparambath and colleagues](https://doi.org/10.1021/acs.jcim.6c00674) studied how collective variables relate to changes in equilibrium stability. [Zhilkin and colleagues](https://doi.org/10.1021/acs.jctc.6c00418) studied how long unfolding takes. An equilibrium free-energy difference alone does not determine that time.

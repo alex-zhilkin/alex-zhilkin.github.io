@@ -2,14 +2,14 @@
 layout: paper
 title: Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers
 subtitle: Chignolin (CLN025) unfolding kinetics from short molecular dynamics simulations using CV-FEST and HLDA, with code, PLUMED inputs and raw trajectories.
-reader_question: What can short simulations tell us about Chignolin unfolding?
+reader_question: Unfolding kinetics from short simulations
 reader_summary: In CLN025, a Chignolin variant, a score derived from wild-type simulations tracked the average effect of mutations at each residue. Across individual variants, the separation between folded and unfolded states also correlated with changes in unfolding time.
 bibtex: /assets/bib/guiding-peptide-kinetics.bib
 authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
 venue: Journal of Chemical Theory and Computation
 year: 2026
 date: 2026-04-20
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 volume: 22
 issue: 9
 firstpage: 4573
@@ -31,9 +31,6 @@ pmid: "42007551"
 pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
 pubmed: https://pubmed.ncbi.nlm.nih.gov/42007551/
 code_name: Guiding peptide kinetics reproduction code
-code_repository: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
-dataset_name: Guiding peptide kinetics reproduction dataset
-dataset_archive: https://zenodo.org/records/18864706
 dataset_doi: 10.5281/zenodo.18864706
 dataset_concept_doi: 10.5281/zenodo.18864705
 og_image: /assets/img/mfpt-lambda-corr-scatter.png
@@ -69,21 +66,11 @@ The paper reports two comparisons. [Figure 2a]({{ page.pmc }}#fig2) compares res
   </figcaption>
 </figure>
 
-## Significance
+## Interpretation
 
-Protein function is shaped not only by structure, but also by thermodynamics and kinetics: the relative stability of states, the height of free-energy barriers, and the rates of conformational transitions.
+The wild-type analysis estimates the average effect of substitutions at a given position. Individual substitutions at that position can have different effects. For the comparison across variants, we therefore calculated the HLDA eigenvalue separately for each mutant and examined its correlation with changes in unfolding time.
 
-By estimating mutation effects from limited metastable-state sampling, the method supports a more efficient simulation-driven design loop: propose mutations, estimate their likely kinetic effect, and prioritize candidates before running more expensive rare-event simulations.
-
-## Technical Takeaways
-
-The main technical point is not only that HLDA separates folded and unfolded states, but that this separation is predictive. The same low-dimensional description that distinguishes metastable ensembles also carries information about transition-rate changes under mutation.
-
-That connects three things that are often treated separately:
-
-- local equilibrium fluctuations inside metastable states
-- free-energy barrier shaping through collective variables
-- mutation-dependent conformational kinetics
+Our related studies of [equilibrium stability]({{ '/papers/collective-variable-guided-engineering/' | relative_url }}) and [folding free energies]({{ '/papers/mt-dg/' | relative_url }}) address a different observable. The free-energy difference between folded and unfolded states determines their relative equilibrium populations. It does not, on its own, determine an unfolding rate.
 
 ## Links
 
@@ -96,7 +83,7 @@ That connects three things that are often treated separately:
 - [Code and processed data, v1.0](https://zenodo.org/records/18864706) — analysis notebooks, inputs and archived results
 - [Raw molecular dynamics trajectories]({{ page.trajectory_index }}) — index, checksums and links to the eight component archives
 - [PLUMED files for CLN025]({{ page.plumed_inputs }}) — HLDA collective variables for the Chignolin variants
-- [Dataset archive family](https://doi.org/10.5281/zenodo.18864705) — concept DOI: 10.5281/zenodo.18864705
+- [All versions of the code archive](https://doi.org/10.5281/zenodo.18864705)
 
 ## PLUMED inputs for all 38 systems
 
@@ -117,6 +104,6 @@ That connects three things that are often treated separately:
 
 For the software and analysis workflow, cite this article and link to the [reproduction repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics). The repository’s `CITATION.cff` specifies the maintainers’ preferred citation.
 
-### Cite the dataset
+### Cite the archived release
 
 For the exact archived snapshot used with this work, cite version DOI [10.5281/zenodo.18864706](https://doi.org/10.5281/zenodo.18864706). Concept DOI [10.5281/zenodo.18864705](https://doi.org/10.5281/zenodo.18864705) represents the archive across all versions and is the identifier cited in the published article’s data-availability statement.

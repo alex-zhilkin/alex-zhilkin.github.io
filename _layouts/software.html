@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<header class="page-header">
+  <h1>{{ page.title }}</h1>
+  <nav aria-label="Software by subject">
+    {% for group in site.data.resources %}
+    <a href="#{{ group.field | slugify }}">{{ group.field }}</a>
+    {% endfor %}
+    <a href="#lammps-js">lammps.js</a>
+  </nav>
+</header>
+{% for group in site.data.resources %}
+<section class="resource-group" id="{{ group.field | slugify }}">
+  <h2>{{ group.field }}</h2>
+  <div>
+    {% for project in group.projects %}
+    {% assign work = site.data.publications | where: "slug", project.slug | first %}
+    <article id="{{ project.slug }}">
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.description }}</p>
+      <div class="pub-links">
+        <a href="{{ work.github }}">Code</a>
+        {% for link in project.links %}
+        <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+        {% endfor %}
+        <a href="{{ work.details | relative_url }}">{% if work.thesis %}Thesis{% elsif work.preprint_date %}Preprint{% else %}Paper{% endif %}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<section class="resource-group" id="lammps-js">
+  <h2>Scientific software</h2>
+  <div>
+    <h3>lammps.js</h3>
+    {{ content }}
+    <div class="pub-links">
+      <a href="{{ '/lammps-js/' | relative_url }}">Auxetic network simulation</a>
+      <a href="{{ '/assets/vendor/auxetic.lmp' | relative_url }}" download>LAMMPS input</a>
+      <a href="{{ site.lammps_repo }}">Code</a>
+    </div>
+  </div>
+</section>

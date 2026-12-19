@@ -4,6 +4,10 @@
   year: 2026
   preprint_date: "2026-12-16"
   slug: mt-dg
+  comparison:
+    - { label: Static structure, mae: 2.078 }
+    - { label: One temperature, mae: 1.655 }
+    - { label: Ten temperatures, mae: 1.147 }
   details: "/papers/mt-dg/"
   featured: true
   summary: "MT-dG predicts folding free energies from short molecular dynamics simulations. For CLN025 and 37 point mutants, splitting 200 ns per peptide across ten temperatures raised the mean predictive R² from 0.476 to 0.737."
@@ -21,7 +25,7 @@
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
   bibtex: /assets/bib/guiding-peptide-kinetics.bib
   featured: true
-  summary: "Introduces a framework for rationally modifying free-energy surfaces to control conformational transition rates, using HLDA-based collective variables derived from limited metastable-state sampling."
+  summary: "In CLN025, the separation of folded and unfolded ensembles along an HLDA collective variable correlates with changes in unfolding time across mutants."
   github: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
   zenodo: https://zenodo.org/records/18864706
   details: "/papers/guiding-peptide-kinetics/"
@@ -39,7 +43,7 @@
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13418176/
   bibtex: /assets/bib/collective-variable-guided-engineering.bib
   featured: true
-  summary: "Uses CV-FEST and HLDA on short molecular dynamics trajectories to guide mutation analysis in CLN025, connecting collective-variable structure to mutation-induced shifts in peptide free-energy landscapes."
+  summary: "This study relates fluctuations in short simulations of CLN025 to the effects of point mutations on the equilibrium stability of the folded state."
   doi: "10.1021/acs.jcim.6c00674"
   paper: "https://pubs.acs.org/doi/10.1021/acs.jcim.6c00674"
   arxiv: "2602.19906"
@@ -56,7 +60,7 @@
   bibtex: /assets/bib/scaling-up-bayesian-dag-sampling.bib
   short_venue: Conference on Uncertainty in Artificial Intelligence (UAI)
   featured: true
-  summary: "Presents more efficient Bayesian DAG sampling methods, including faster basic graph moves and approximate parent-set pruning to improve scalability."
+  summary: "Faster graph updates and approximate pruning of candidate parent sets reduce the cost of sampling directed acyclic graphs in Bayesian network structure learning."
   arxiv: "2510.25254"
 
 - title: "Enhancing Bayesian Network Discovery by Sampling Markov Equivalent DAGs"
@@ -68,6 +72,6 @@
   record: https://hdl.handle.net/10138/593085
   bibtex: /assets/bib/bayesian-networks.bib
   featured: false
-  summary: "Introduces a Markov Equivalent Step for Bayesian network structure discovery MCMC, improving convergence and exploration of complex network-structure posteriors."
+  summary: "My thesis examines how moves between Markov equivalent graphs affect the convergence of Markov chain Monte Carlo methods for Bayesian network structure learning."
   thesis: "https://helda.helsinki.fi/server/api/core/bitstreams/d6264dcb-a219-45b6-abdb-b28f1e70b85a/content"
   github: "https://github.com/Sums-of-Products/emci"

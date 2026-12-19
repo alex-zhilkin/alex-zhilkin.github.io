@@ -57,29 +57,43 @@
     {% if page.pubmed %}, {{ page.pubmed | jsonify }}{% endif %}
   ]
 }
-{% if page.code_repository %},
+{% if work.github %},
 {
   "@type": "SoftwareSourceCode",
-  "@id": "{{ page.code_repository }}#software",
-  "name": {{ page.code_name | jsonify }},
-  "codeRepository": {{ page.code_repository | jsonify }},
+  "@id": "{{ work.github }}#software",
+  "name": {{ page.code_name | default: work.title | jsonify }},
+  "codeRepository": {{ work.github | jsonify }},
+  {% if work.zenodo %}
+  "url": {{ work.zenodo | jsonify }},
+  "identifier": "https://doi.org/{{ page.dataset_doi }}",
+  "isPartOf": { "@id": "https://doi.org/{{ page.dataset_concept_doi }}" },
   "programmingLanguage": ["Python", "Jupyter Notebook", "Shell"],
   "license": "https://spdx.org/licenses/MIT.html",
+  {% endif %}
   "citation": { "@id": "{{ canonical }}#article" }
 }
 {% endif %}
-{% if page.dataset_archive %},
+{% if page.trajectory_index %},
 {
   "@type": "Dataset",
-  "@id": "{{ page.dataset_archive }}#dataset",
-  "name": {{ page.dataset_name | jsonify }},
-  "description": {{ "Archived data for reproducing the analysis and figures in " | append: page.title | append: "." | jsonify }},
-  "url": {{ page.dataset_archive | jsonify }},
-  "identifier": [
-    { "@type": "PropertyValue", "propertyID": "DOI (version)", "value": "{{ page.dataset_doi }}" },
-    { "@type": "PropertyValue", "propertyID": "DOI (concept)", "value": "{{ page.dataset_concept_doi }}" }
-  ],
-  "isPartOf": { "@id": "https://doi.org/{{ page.dataset_concept_doi }}" },
+  "@id": "{{ page.trajectory_index }}#dataset",
+  "name": "Chignolin Mutation Kinetics: Raw Molecular Dynamics Trajectories and Dataset Index",
+  "description": "Index of the molecular dynamics trajectory archives for the Chignolin unfolding study, with links and checksums for the individual archives.",
+  "url": {{ page.trajectory_index | jsonify }},
+  "identifier": {{ page.trajectory_index | jsonify }},
+  "creator": { "@id": "{{ home }}#person" },
+  "citation": { "@id": "{{ canonical }}#article" }
+}
+{% endif %}
+{% if page.plumed_inputs %},
+{
+  "@type": "Dataset",
+  "@id": "{{ page.plumed_inputs }}#dataset",
+  "name": "Chignolin CLN025 Mutants Plumed Files",
+  "description": "Original PLUMED inputs defining the HLDA collective variables for the CLN025 mutants.",
+  "url": {{ page.plumed_inputs | jsonify }},
+  "identifier": {{ page.plumed_inputs | jsonify }},
+  "creator": { "@id": "{{ home }}#person" },
   "citation": { "@id": "{{ canonical }}#article" }
 }
 {% endif %}

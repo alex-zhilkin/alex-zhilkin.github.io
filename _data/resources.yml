@@ -1,0 +1,33 @@
+- field: Molecular simulation
+  projects:
+    - slug: mt-dg
+      name: MT-dG
+      description: Models for estimating folding free energies from short molecular dynamics trajectories. The notebook reproduces the figures and benchmark tables for CLN025 and 37 point mutants.
+      links:
+        - label: Figure notebook
+          url: https://github.com/MendelsResearchGroup/mt-dg/blob/main/evaluation/paper_figures.ipynb
+        - label: Predictions and reference values
+          url: https://github.com/MendelsResearchGroup/mt-dg/tree/main/evaluation/data
+        - label: Model inputs and weights
+          url: https://github.com/MendelsResearchGroup/mt-dg/releases/tag/paper-inputs-v1
+    - slug: guiding-peptide-kinetics
+      name: Chignolin unfolding kinetics
+      description: PLUMED inputs, HLDA coefficients and reference structures for wild-type CLN025 and 37 mutants. The ZIP includes a check on one reference frame per system. The full trajectories are archived separately.
+      links:
+        - label: PLUMED inputs (38 systems, ZIP)
+          url: /assets/data/chignolin-plumed-hlda-38.zip
+        - label: Trajectory archive
+          url: https://doi.org/10.5281/zenodo.21933093
+        - label: PLUMED-NEST example (wild type)
+          url: https://www.plumed-nest.org/eggs/26/024/
+    - slug: collective-variable-guided-engineering
+      name: Free-energy changes in CLN025
+      description: Simulation inputs, example data and scripts for harmonic linear discriminant analysis (HLDA). The scripts compare the separation of conformational ensembles with changes in equilibrium stability.
+- field: Bayesian networks
+  projects:
+    - slug: scaling-up-bayesian-dag-sampling
+      name: Gibby
+      description: A Markov chain Monte Carlo sampler for the posterior distribution of directed acyclic graphs, with optional pruning of candidate parent sets.
+    - slug: bayesian-networks
+      name: EMCi
+      description: Python implementation of the Bayesian network structure sampler used in my MSc thesis on Markov equivalent graphs.

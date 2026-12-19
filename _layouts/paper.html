@@ -18,7 +18,7 @@ layout: default
       {% if work.pmc %}<a href="{{ work.pmc }}">PubMed Central</a>{% endif %}
       {% if work.arxiv %}<a href="https://arxiv.org/abs/{{ work.arxiv }}">arXiv</a>{% endif %}
       {% if work.github %}<a href="{{ work.github }}">Code</a>{% endif %}
-      {% if page.dataset_archive %}<a href="{{ page.dataset_archive }}">Code archive</a>{% endif %}
+      {% if work.zenodo %}<a href="{{ work.zenodo }}">Code archive</a>{% endif %}
       {% if page.trajectory_index %}<a href="{{ page.trajectory_index }}">Raw trajectories</a>{% endif %}
       {% if page.plumed_inputs %}<a href="{{ page.plumed_inputs }}">PLUMED files</a>{% endif %}
     </div>

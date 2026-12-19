@@ -29,7 +29,7 @@ layout: default
         {% if paper.record %}<a href="{{ paper.record }}">University record</a>{% endif %}
         {% if paper.thesis %}<a href="{{ paper.thesis }}">Thesis (PDF)</a>{% endif %}
         {% if paper.github %}<a href="{{ paper.github }}">Code</a>{% endif %}
-        {% if paper.zenodo %}<a href="{{ paper.zenodo }}">Dataset</a>{% endif %}
+        {% if paper.zenodo %}<a href="{{ paper.zenodo }}">Code archive</a>{% endif %}
         {% if paper.bibtex %}<a href="{{ paper.bibtex | relative_url }}" download aria-label="Download BibTeX for {{ paper.title | escape }}">BibTeX</a>{% endif %}
       </div>
     </article>
