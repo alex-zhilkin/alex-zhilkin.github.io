@@ -9,7 +9,7 @@ authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
 venue: Journal of Chemical Theory and Computation
 year: 2026
 date: 2026-04-20
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 volume: 22
 issue: 9
 firstpage: 4573
@@ -35,6 +35,7 @@ dataset_doi: 10.5281/zenodo.18864706
 dataset_concept_doi: 10.5281/zenodo.18864705
 og_image: /assets/img/mfpt-lambda-corr-scatter.png
 og_image_alt: Correlation between the HLDA eigenvalue and mutation-dependent mean first passage time ratios.
+license: https://creativecommons.org/licenses/by/4.0/
 abstract: >-
   While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a framework to rationally reshape this landscape in order to control conformational transition rates, built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, and validate it on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable basins, requiring only limited sampling within each basin. Notably, the HLDA CV derived solely from the wild-type system already provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, we find that the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that kinetic effects of point mutations can be inferred from minimal local sampling, providing a practical route for guiding the engineering of transition rates without exhaustive simulations or large training data sets.
 ---

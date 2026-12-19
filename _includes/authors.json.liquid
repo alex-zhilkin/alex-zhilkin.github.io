@@ -4,7 +4,7 @@
   {% if author == site.author.full_name %}
   { "@id": "{{ '/' | absolute_url }}#person" }
   {% else %}
-  { "@type": "Person", "name": {{ author | jsonify }} }
+  { "@type": "Person", "name": {{ author | jsonify }}{% if site.data.orcids[author] %}, "sameAs": "https://orcid.org/{{ site.data.orcids[author] }}"{% endif %} }
   {% endif %}{% unless forloop.last %},{% endunless %}
   {% endfor %}
 ]

@@ -13,8 +13,7 @@ layout: default
     <div class="pub-links">
       {% if work.paper %}<a href="{{ work.paper }}">{% if page.preprint %}Read on bioRxiv{% elsif page.conference %}Proceedings{% else %}Read at ACS{% endif %}</a>{% endif %}
       {% if work.record %}<a href="{{ work.record }}">University record</a>{% endif %}
-      {% assign pdf = work.pdf | default: work.thesis %}
-      {% if pdf %}<a href="{{ pdf }}">Full text (PDF)</a>{% endif %}
+      <a href="{{ page.url | relative_url }}{{ work.slug }}.pdf" type="application/pdf">Full text (PDF)</a>
       {% if work.pmc %}<a href="{{ work.pmc }}">PubMed Central</a>{% endif %}
       {% if work.arxiv %}<a href="https://arxiv.org/abs/{{ work.arxiv }}">arXiv</a>{% endif %}
       {% if work.github %}<a href="{{ work.github }}">Code</a>{% endif %}
@@ -28,6 +27,8 @@ layout: default
     {% if work.bibtex %}<a href="{{ work.bibtex | relative_url }}" download>Download BibTeX</a>
     <button type="button" data-bib="{{ work.bibtex | relative_url }}" hidden>Copy BibTeX</button>{% endif %}
     {% if work.doi %}<button type="button" data-copy="{{ work.doi }}" hidden>Copy DOI</button>{% endif %}
+    <a href="{{ page.url | relative_url }}citation.ris" download="{{ work.slug }}.ris">Download RIS</a>
+    <a href="https://openalex.org/{{ work.openalex }}">OpenAlex</a>
     <span role="status"></span>
   </aside>
   <div class="prose">
@@ -41,7 +42,7 @@ layout: default
     <h2 id="abstract">Abstract</h2>
     {{ page.abstract | escape | markdownify }}
     {% if page.license %}
-    <p class="venue">Abstract from <a href="{{ work.pmc | default: work.paper | default: work.record }}">{{ work.venue }}</a> · <a href="{{ page.license }}">CC BY 4.0</a></p>
+    <p class="venue">Source: <a href="{{ work.paper | default: work.record }}">{{ work.venue }}</a> · <a href="{{ page.license }}">CC BY 4.0</a>{% if page.conference %} · PDF compressed losslessly for download.{% endif %}</p>
     {% endif %}
     {{ content }}
   </div>

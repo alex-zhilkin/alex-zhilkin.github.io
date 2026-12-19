@@ -28,6 +28,10 @@
 <meta property="article:author" content="{{ home }}">
 <meta name="citation_title" content="{{ page.title | escape }}">
 <meta name="citation_abstract_html_url" content="{{ canonical }}">
+<meta name="citation_pdf_url" content="{{ canonical }}{{ work.slug }}.pdf">
+<meta name="citation_keywords" content="{{ work.keywords | join: '; ' | escape }}">
+<link rel="alternate" type="application/pdf" href="{{ canonical }}{{ work.slug }}.pdf" title="Full text">
+<link rel="alternate" type="application/x-research-info-systems" href="{{ canonical }}citation.ris" title="RIS">
 <meta name="citation_language" content="en">
 {% assign authors = work.authors | split: ", " %}
 {% for author in authors %}
@@ -84,6 +88,7 @@
         "https://github.com/{{ site.author.github }}",
         "https://www.linkedin.com/in/{{ site.author.linkedin }}/",
         "https://orcid.org/{{ site.author.orcid }}",
+        "https://openalex.org/{{ site.author.openalex }}",
         "https://scholar.google.com/citations?user={{ site.author.scholar_userid }}"
       ]
     },

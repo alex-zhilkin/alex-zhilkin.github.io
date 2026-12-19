@@ -1,10 +1,10 @@
 ---
 layout: home
 title: Alexander Zhilkin
-seo_title: Alexander Zhilkin | Molecular simulation and statistical mechanics at the Technion
+seo_title: Alexander Zhilkin | Molecular simulation at Technion
 description: Alexander (Alex) Zhilkin studies peptide stability and unfolding kinetics using molecular dynamics, statistical mechanics and machine learning in the Mendels Lab at the Technion.
 permalink: /
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 intro: |-
   I study the statistical mechanics of peptide folding. I’m interested in what we can infer about rare transitions from molecular dynamics simulations too short to observe them directly.
 

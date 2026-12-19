@@ -21,12 +21,18 @@ author:
   email: jilkinalex@gmail.com
   github: alex-zhilkin
   linkedin: alex-zhilkin
+  openalex: A5126671621
   scholar_userid: LKxy80oAAAAJ
   orcid: 0009-0002-7205-1387
 
 lammps_repo: https://github.com/andeplane/lammps.js
 
 defaults:
+  - scope:
+      path: "papers"
+      type: static_files
+    values:
+      sitemap: false
   - scope:
       path: "googlebaa894f47442cea6.html"
     values:

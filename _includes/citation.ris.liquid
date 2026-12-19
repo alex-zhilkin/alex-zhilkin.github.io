@@ -1,0 +1,27 @@
+{%- assign details = page.url | remove: 'citation.ris' -%}
+{%- assign work = site.data.publications | where: 'details', details | first -%}
+{%- assign paper = site.papers | where: 'url', details | first -%}
+{%- assign names = work.authors | split: ', ' -%}
+TY  - {% if work.thesis %}THES{% elsif paper.conference %}CPAPER{% elsif paper.preprint %}UNPB{% else %}JOUR{% endif %}
+TI  - {{ work.title }}
+{% for name in names %}{% assign parts = name | split: ' ' %}{% assign n = parts | size | minus: 1 %}AU  - {{ parts | last }}, {{ parts | slice: 0, n | join: ' ' }}
+{% endfor %}PY  - {{ work.year }}
+DA  - {{ paper.date | date: '%Y/%m/%d' }}
+{% if work.thesis %}PB  - {{ paper.institution }}
+M3  - Master's thesis
+{% elsif paper.conference %}T2  - Proceedings of the 42nd {{ paper.conference }}
+T3  - Proceedings of Machine Learning Research
+PB  - PMLR
+{% elsif paper.preprint %}PB  - {{ paper.preprint }}
+M3  - Preprint
+{% else %}JO  - {{ work.venue }}
+{% endif %}{% if paper.volume %}VL  - {{ paper.volume }}
+{% endif %}{% if paper.issue %}IS  - {{ paper.issue }}
+{% endif %}{% if paper.firstpage %}SP  - {{ paper.firstpage }}
+EP  - {{ paper.lastpage }}
+{% endif %}{% if work.doi %}DO  - {{ work.doi }}
+{% endif %}UR  - {{ work.paper | default: work.record }}
+L1  - {{ details | absolute_url }}{{ work.slug }}.pdf
+{% for term in work.keywords %}KW  - {{ term }}
+{% endfor %}AB  - {{ paper.abstract | normalize_whitespace }}
+ER  -

@@ -24,7 +24,11 @@
           {% if paper.preprint_date %}"creativeWorkStatus": "Preprint",{% endif %}
           "description": {{ paper.summary | jsonify }},
           {% if paper.doi %}"identifier": "https://doi.org/{{ paper.doi }}",{% endif %}
-          {% if paper.arxiv %}"sameAs": "https://arxiv.org/abs/{{ paper.arxiv }}",{% endif %}
+          "sameAs": [
+            "https://openalex.org/{{ paper.openalex }}",
+            {{ paper.paper | default: paper.record | jsonify }}
+            {% if paper.arxiv %}, "https://arxiv.org/abs/{{ paper.arxiv }}"{% endif %}
+          ],
           {% if paper.thesis %}"thesisDegree": "Master's degree", "provider": { "@type": "CollegeOrUniversity", "name": "University of Helsinki" },{% endif %}
           "url": {{ destination | absolute_url | jsonify }}
         }

@@ -4,6 +4,8 @@
   year: 2026
   preprint_date: "2026-12-16"
   slug: mt-dg
+  openalex: W7252591506
+  keywords: [MT-dG, Chignolin, CLN025, folding free energy, multitemperature molecular dynamics, machine learning]
   comparison:
     - { label: Static structure, mae: 2.078 }
     - { label: One temperature, mae: 1.655 }
@@ -22,6 +24,8 @@
   venue: "Journal of Chemical Theory and Computation"
   year: 2026
   slug: guiding-peptide-kinetics
+  openalex: W7154957123
+  keywords: [Chignolin, CLN025, unfolding kinetics, collective variables, HLDA, CV-FEST]
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
   bibtex: /assets/bib/guiding-peptide-kinetics.bib
   featured: true
@@ -38,6 +42,8 @@
   venue: "Journal of Chemical Information and Modeling"
   year: 2026
   slug: collective-variable-guided-engineering
+  openalex: W7167912887
+  keywords: [Chignolin, CLN025, folding stability, melting temperature, HLDA, CV-FEST]
   details: "/papers/collective-variable-guided-engineering/"
   github: https://github.com/MendelsResearchGroup/CV-guided-FES-engineering
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13418176/
@@ -51,6 +57,8 @@
 - title: "Scaling Up Bayesian DAG Sampling"
   authors: "Daniele Nikzad, Alexander Zhilkin, Juha Harviainen, Jack Kuipers, Giusi Moffa, Mikko Koivisto"
   slug: scaling-up-bayesian-dag-sampling
+  openalex: W7102701229
+  keywords: [Bayesian networks, DAG sampling, structure learning, Markov chain Monte Carlo, Gibby]
   details: "/papers/scaling-up-bayesian-dag-sampling/"
   pdf: https://raw.githubusercontent.com/mlresearch/v337/main/assets/nikzad26a/nikzad26a.pdf
   venue: "42nd Conference on Uncertainty in Artificial Intelligence (UAI), PMLR 337, 4949–4971"
@@ -68,6 +76,8 @@
   venue: "Master's thesis, University of Helsinki"
   year: 2025
   slug: bayesian-networks
+  openalex: W7198015363
+  keywords: [Bayesian networks, Markov equivalence, structure MCMC, Partition MCMC, Markov Equivalent Step]
   details: "/papers/bayesian-networks/"
   record: https://hdl.handle.net/10138/593085
   bibtex: /assets/bib/bayesian-networks.bib

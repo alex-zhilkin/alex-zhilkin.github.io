@@ -71,6 +71,20 @@ for (const file of pages) {
     assert.doesNotMatch(html, /name="citation_[^"]+" content=""/, file);
     assert.ok(html.includes(`name="citation_title" content="${title}"`), file);
     assert.ok(entity.abstract && html.includes('id="abstract"'), file);
+    assert.ok(person.sameAs.includes("https://openalex.org/A5126671621"), file);
+    assert.ok(entity.sameAs.some(url => /^https:\/\/openalex\.org\/W\d+$/.test(url)), file);
+    const fullText = new URL(entity.encoding.contentUrl);
+    assert.equal(new URL(".", fullText).href, canonical, file);
+    assert.ok(html.includes(`name="citation_pdf_url" content="${fullText.href}"`), file);
+    const pdf = readFileSync(join("_site", fullText.pathname));
+    assert.equal(pdf.subarray(0, 5).toString(), "%PDF-", file);
+    assert.ok(pdf.length < 5000000, `PDF too large for Scholar: ${file}`);
+    const ris = read(new URL("citation.ris", canonical).pathname).trim().split(/\r?\n/);
+    assert.match(ris[0], /^TY  - (JOUR|CPAPER|UNPB|THES)$/);
+    assert.ok(ris.includes("TI  - " + entity.name) && ris.includes("L1  - " + fullText.href), file);
+    assert.ok(ris.includes("DA  - " + entity.datePublished.replaceAll("-", "/")), file);
+    assert.deepEqual(ris.filter(x => x.startsWith("AU  - ")).map(x => x.slice(6).split(", ").reverse().join(" ")), authors, file);
+    assert.equal(ris.at(-1), "ER  -", file);
   }
   const base = new URL(file.replaceAll("\\", "/"), "https://local.test/");
   for (const [, value] of html.matchAll(/\s(?:href|src|data-bib|data-input-url)="([^"]*)"/g)) {
@@ -79,7 +93,7 @@ for (const file of pages) {
     if (url.origin !== base.origin && url.origin !== origin) continue;
     const target = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
     assert.ok(existsSync(join("_site", target)), `${file} links to missing ${value}`);
-    if (url.hash) {
+    if (url.hash && !(target.endsWith(".pdf") && /^#page=[1-9]\d*$/.test(url.hash))) {
       assert.ok(read(target).includes(`id="${url.hash.slice(1)}"`), `Missing anchor ${value}`);
     }
     links++;

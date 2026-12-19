@@ -10,6 +10,14 @@
   "url": {{ canonical | jsonify }},
   "mainEntityOfPage": {{ canonical | jsonify }},
   "image": {{ preview | jsonify }},
+  "keywords": {{ work.keywords | jsonify }},
+  "isAccessibleForFree": true,
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "{{ canonical }}{{ work.slug }}.pdf"
+  },
+  {% if page.predictions %}"isBasedOn": { "@id": "{{ canonical }}#predictions" },{% endif %}
   "author": {% include authors.json.liquid names=work.authors %},
   {% if page.license %}"license": {{ page.license | jsonify }},{% endif %}
   {% if work.doi %}
@@ -50,6 +58,7 @@
   {% endif %}
   {% if page.firstpage %}"pagination": "{{ page.firstpage }}-{{ page.lastpage }}",{% endif %}
   "sameAs": [
+    "https://openalex.org/{{ work.openalex }}",
     {{ work.paper | default: work.record | jsonify }}
     {% if work.doi %}, "https://doi.org/{{ work.doi }}"{% endif %}
     {% if work.arxiv %}, "https://arxiv.org/abs/{{ work.arxiv }}"{% endif %}
@@ -63,6 +72,7 @@
   "@id": "{{ work.github }}#software",
   "name": {{ page.code_name | default: work.title | jsonify }},
   "codeRepository": {{ work.github | jsonify }},
+  {% if page.predictions %}"programmingLanguage": "Python",{% endif %}
   {% if work.zenodo %}
   "url": {{ work.zenodo | jsonify }},
   "identifier": "https://doi.org/{{ page.dataset_doi }}",
@@ -71,6 +81,24 @@
   "license": "https://spdx.org/licenses/MIT.html",
   {% endif %}
   "citation": { "@id": "{{ canonical }}#article" }
+}
+{% endif %}
+{% if page.predictions %},
+{
+  "@type": "Dataset",
+  "@id": "{{ canonical }}#predictions",
+  "url": "{{ canonical }}#predictions",
+  "name": "MT-dG: reference and predicted folding free energies for CLN025 and 37 mutants",
+  "description": "Figure 2 data for 38 peptide sequences at ten temperatures from 340 to 520 K. Each row pairs the reference folding free energy with held-out predictions for one sequence and temperature.",
+  "keywords": {{ work.keywords | jsonify }},
+  "variableMeasured": ["Temperature (K)", "Folding free energy (kJ/mol)"],
+  "isAccessibleForFree": true,
+  "citation": { "@id": "{{ canonical }}#article" },
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": {{ page.predictions | jsonify }}
+  }
 }
 {% endif %}
 {% if page.trajectory_index %},
