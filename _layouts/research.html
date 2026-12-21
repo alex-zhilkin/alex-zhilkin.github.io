@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article>
+  <header class="page-header paper-header">
+    <h1>{{ page.title | escape }}</h1>
+    <p><a href="{{ '/' | relative_url }}">{{ site.author.full_name }}</a> · Mendels Lab, Technion</p>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

@@ -14,6 +14,9 @@ layout: default
 <section class="resource-group" id="{{ group.field | slugify }}">
   <h2>{{ group.field }}</h2>
   <div>
+    {% if group.field == "Molecular simulation" %}
+    <p class="prose"><a href="{{ '/research/chignolin/' | relative_url }}">Compare the three Chignolin (CLN025) studies</a></p>
+    {% endif %}
     {% for project in group.projects %}
     {% assign work = site.data.publications | where: "slug", project.slug | first %}
     <article id="{{ project.slug }}">

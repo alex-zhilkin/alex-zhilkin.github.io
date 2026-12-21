@@ -8,6 +8,11 @@ const pages = readdirSync("_site", { recursive: true }).filter(path => path.ends
 assert.ok(pages.includes("index.html"), "Missing homepage");
 const origin = new URL(read("robots.txt").match(/^Sitemap: (\S+)/m)[1]).origin;
 const sitemap = new Set(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]));
+assert.equal(sitemap.size, pages.length, "List only canonical HTML pages in the sitemap");
+const entries = Array.from(read("feed.xml").matchAll(/<entry>([\s\S]*?)<\/entry>/g), m => m[1]);
+const feed = new Map(entries.map(entry => [entry.match(/<id>([^<]+)<\/id>/)[1], entry]));
+assert.equal(feed.size, entries.length, "Duplicate publication in feed");
+let papers = 0;
 // A branch-based Pages build once shipped only an uncompiled Sass directive.
 const css = read("assets/css/main.css");
 assert.doesNotMatch(css, /@(use|forward)\s/, "Uncompiled Sass in the deployed CSS");
@@ -21,6 +26,7 @@ const titles = new Set();
 let links = 0;
 for (const file of pages) {
   const html = read(file);
+  assert.ok(html.includes('type="application/atom+xml" href="' + origin + '/feed.xml"'), file);
   assert.match(html, /<link rel="stylesheet" href="\/assets\/css\/main\.css[?"]/, file);
   const preview = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   assert.ok(preview && existsSync(join("_site", new URL(preview).pathname)), "Missing link preview on " + file);
@@ -44,7 +50,25 @@ for (const file of pages) {
     assert.equal(entity["@type"], "ProfilePage");
     assert.equal(entity.mainEntity["@id"], person["@id"]);
   }
-  if (entity["@type"] === "CollectionPage") {
+  if (canonical === origin + "/research/chignolin/") {
+    assert.equal(entity.citation.length, 3);
+    for (const paper of entity.citation) assert.ok(html.includes('href="' + new URL(paper.url).pathname), paper.name);
+  }
+  if (canonical === origin + "/software/") {
+    const resources = entity.mainEntity.itemListElement;
+    assert.equal(resources.length, html.match(/class="pub-links"/g).length);
+    for (const { item, url, position } of resources) {
+      assert.equal(resources[position - 1].url, url);
+      const project = new URL(url);
+      assert.ok(html.includes('id="' + project.hash.slice(1) + '"'), url);
+      assert.equal(item["@type"], "SoftwareSourceCode");
+      assert.ok(html.includes('href="' + item.codeRepository + '"'), item.name);
+      const target = new URL(item.citation?.url || item.url);
+      const detail = read(target.pathname + "index.html");
+      assert.ok(detail.includes('"' + item["@id"] + '"'), item.name);
+      if (item.citation) assert.ok(detail.includes('href="' + project.pathname + project.hash + '"'), url);
+    }
+  } else if (entity["@type"] === "CollectionPage") {
     const items = entity.mainEntity.itemListElement;
     assert.equal(items.length, html.match(/<article\b/g).length);
     for (const { item } of items) {
@@ -61,7 +85,11 @@ for (const file of pages) {
     }
   }
   if (["ScholarlyArticle", "Thesis"].includes(entity["@type"])) {
+    papers++;
     const authors = entity.author.map(a => a["@id"] === person["@id"] ? person.name : a.name);
+    const entry = feed.get(canonical);
+    assert.ok(entry?.includes('href="' + entity.encoding.contentUrl + '"'), canonical);
+    assert.deepEqual(Array.from(entry.matchAll(/<name>([^<]+)<\/name>/g), m => m[1]), authors, file);
     const tags = Array.from(html.matchAll(/name="citation_author" content="([^"]+)"/g), m => m[1]);
     assert.deepEqual(tags, authors, file);
     assert.ok(html.includes(`<p>${authors.join(", ")}</p>`), file);
@@ -99,6 +127,7 @@ for (const file of pages) {
     links++;
   }
 }
+assert.equal(feed.size, papers, "Feed must cover all papers");
 for (const asset of ["client.js", "cpp/lammps.js"]) {
   assert.ok(existsSync(join("_site/assets/vendor/lammps.js", asset)), "Run npm run build:sim first");
 }

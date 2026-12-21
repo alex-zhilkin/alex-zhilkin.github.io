@@ -177,6 +177,8 @@ footer { margin-top: 4.25rem; border-top: 1px solid var(--rule); padding: 1.25re
 .resource-group h2 { font-size: 1.65rem; }
 .resource-group h3 { margin-bottom: .5rem; }
 .resource-group p { font-size: 1rem; }
+.resource-group .prose { margin-bottom: 1rem; }
+.research .prose { margin-top: 1.75rem; }
 .resource-group article + article { margin-top: 1.55rem; padding-top: 1.7rem; border-top: 1px solid var(--rule); }
 .resource-group, .resource-group article { scroll-margin-top: 1rem; }
 .resource-group article:target h3, #lammps-js:target h3 { color: var(--accent); }

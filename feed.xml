@@ -1,0 +1,34 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>{{ site.author.full_name | xml_escape }} — Publications</title>
+  <id>{{ page.url | absolute_url }}</id>
+  <link rel="self" href="{{ page.url | absolute_url }}" type="application/atom+xml"/>
+  <link rel="alternate" href="{{ '/publications/' | absolute_url }}"/>
+  {% assign latest = site.papers | sort: 'last_modified_at' | last %}
+  <updated>{{ latest.last_modified_at | date_to_xmlschema }}</updated>
+  {% assign papers = site.papers | sort: 'date' | reverse %}
+  {% for paper in papers %}
+  {% assign work = site.data.publications | where: "details", paper.url | first %}
+  {% assign authors = work.authors | split: ", " %}
+  <entry>
+    <id>{{ paper.url | absolute_url }}</id>
+    <title>{{ paper.title | xml_escape }}</title>
+    {% for author in authors %}
+    <author>
+      <name>{{ author | xml_escape }}</name>
+      {% if author == site.author.full_name %}<uri>{{ '/' | absolute_url }}</uri>{% endif %}
+    </author>
+    {% endfor %}
+    <published>{{ paper.date | date_to_xmlschema }}</published>
+    <updated>{{ paper.last_modified_at | default: paper.date | date_to_xmlschema }}</updated>
+    <summary>{{ work.summary | xml_escape }}</summary>
+    <link rel="alternate" type="text/html" href="{{ paper.url | absolute_url }}"/>
+    <link rel="enclosure" type="application/pdf" href="{{ paper.url | absolute_url }}{{ work.slug }}.pdf"/>
+    {% if work.doi %}<link rel="related" href="https://doi.org/{{ work.doi | xml_escape }}"/>{% endif %}
+  </entry>
+  {% endfor %}
+</feed>

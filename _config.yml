@@ -5,7 +5,6 @@ baseurl: ""
 lang: en
 
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 
@@ -30,7 +29,6 @@ lammps_repo: https://github.com/andeplane/lammps.js
 defaults:
   - scope:
       path: "papers"
-      type: static_files
     values:
       sitemap: false
   - scope:

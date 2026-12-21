@@ -1,0 +1,54 @@
+{
+  "@type": "CollectionPage",
+  "@id": "{{ canonical }}#page",
+  "url": {{ canonical | jsonify }},
+  "name": {{ seo_title | jsonify }},
+  "description": {{ description | jsonify }},
+  "isPartOf": { "@id": "{{ home }}#website" },
+  "author": { "@id": "{{ home }}#person" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {% assign position = 0 %}
+      {% for group in site.data.resources %}
+      {% for project in group.projects %}
+      {% assign work = site.data.publications | where: "slug", project.slug | first %}
+      {% assign paper = site.papers | where: "url", work.details | first %}
+      {% assign position = position | plus: 1 %}
+      {
+        "@type": "ListItem",
+        "position": {{ position }},
+        "url": "{{ canonical }}#{{ project.slug }}",
+        "item": {
+          "@type": "SoftwareSourceCode",
+          "@id": "{{ work.github }}#software",
+          "name": {{ paper.code_name | default: project.name | jsonify }},
+          "description": {{ project.description | jsonify }},
+          "codeRepository": {{ work.github | jsonify }},
+          "keywords": {{ work.keywords | jsonify }},
+          "citation": {
+            "@type": "{% if work.thesis %}Thesis{% else %}ScholarlyArticle{% endif %}",
+            "@id": "{{ work.details | absolute_url }}#article",
+            "name": {{ work.title | jsonify }},
+            "url": {{ work.details | absolute_url | jsonify }}
+          }
+        }
+      },
+      {% endfor %}
+      {% endfor %}
+      {
+        "@type": "ListItem",
+        "position": {{ position | plus: 1 }},
+        "url": "{{ canonical }}#lammps-js",
+        "item": {
+          "@type": "SoftwareSourceCode",
+          "@id": "{{ site.lammps_repo }}#software",
+          "name": "lammps.js",
+          "codeRepository": {{ site.lammps_repo | jsonify }},
+          "url": {{ '/lammps-js/' | absolute_url | jsonify }},
+          "contributor": { "@id": "{{ home }}#person" }
+        }
+      }
+    ]
+  }
+}

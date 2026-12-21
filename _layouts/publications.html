@@ -3,7 +3,10 @@ layout: default
 ---
 <header class="page-header heading-row">
   <h1>{{ page.title }}</h1>
-  <a class="action" href="https://scholar.google.com/citations?user={{ site.author.scholar_userid }}&amp;hl=en">Google Scholar {% include icon.liquid name="up-right" %}</a>
+  <nav class="pub-links" aria-label="Follow publications">
+    <a href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">Publication feed</a>
+    <a href="https://scholar.google.com/citations?user={{ site.author.scholar_userid }}&amp;hl=en">Google Scholar {% include icon.liquid name="up-right" %}</a>
+  </nav>
 </header>
 {{ content }}
 {% assign years = site.data.publications | group_by: "year" | sort: "name" | reverse %}
