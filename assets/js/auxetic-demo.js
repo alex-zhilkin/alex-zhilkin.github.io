@@ -19,7 +19,7 @@ function draw() {
   ctx.setTransform(unit, 0, 0, unit, canvas.width / 2, canvas.height / 2);
   ctx.clearRect(-width/2, -height/2, width, height);
   const w = columns * scale, h = rows * scale;
-  ctx.strokeStyle = "#79939f";
+  ctx.strokeStyle = "#907a83";
   ctx.setLineDash([4, 4]);
   ctx.lineWidth = 1;
   ctx.strokeRect(-w, -h, w*2, h*2);
@@ -27,7 +27,7 @@ function draw() {
 
   ctx.lineJoin = "round";
   ctx.lineWidth = Math.max(1, scale * 0.065);
-  ctx.strokeStyle = "#075674";
+  ctx.strokeStyle = "#542a46";
   cells.forEach((cell, i) => {
     ctx.beginPath();
     for (const id of cell) {
@@ -35,13 +35,13 @@ function draw() {
       ctx.lineTo(p.x * scale, -p.y * scale);
     }
     ctx.closePath();
-    ctx.fillStyle = (Math.floor(i / columns) + i % columns) % 2 ? "#83c1d3" : "#247d9a";
+    ctx.fillStyle = (Math.floor(i / columns) + i % columns) % 2 ? "#e7b869" : "#985478";
     ctx.fill();
     ctx.stroke();
   });
 
   const edge = Math.max(...points.map(p => p.y)) * scale;
-  ctx.fillStyle = "#133f52";
+  ctx.fillStyle = "#49233d";
   for (const sign of [-1, 1]) {
     const y = sign * edge;
     ctx.fillRect(-w - 5, y - 1.25, 2*w + 10, 2.5);
@@ -57,8 +57,8 @@ function draw() {
       ctx.fill();
     }
   }
-  ctx.fillStyle = "#faf9f5";
-  ctx.strokeStyle = "#133f52";
+  ctx.fillStyle = "#fefcf9";
+  ctx.strokeStyle = "#49233d";
   ctx.lineWidth = Math.max(1, scale*0.06);
   for (const {x, y} of points) {
     ctx.beginPath();
