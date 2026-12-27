@@ -15,7 +15,7 @@ layout: default
   <h2>{{ group.field }}</h2>
   <div>
     {% if group.field == "Molecular simulation" %}
-    <p class="prose"><a href="{{ '/research/chignolin/' | relative_url }}">Compare the three Chignolin (CLN025) studies</a></p>
+    <p class="prose"><a href="{{ '/research/chignolin/' | relative_url }}">Chignolin and CLN025 sequences, structures and folding data</a></p>
     {% endif %}
     {% for project in group.projects %}
     {% assign work = site.data.publications | where: "slug", project.slug | first %}
@@ -24,6 +24,7 @@ layout: default
       <p>{{ project.description }}</p>
       <div class="pub-links">
         <a href="{{ work.github }}">Code</a>
+        {% if work.zenodo %}<a href="{{ work.zenodo }}">Zenodo archive</a>{% endif %}
         {% for link in project.links %}
         <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
         {% endfor %}

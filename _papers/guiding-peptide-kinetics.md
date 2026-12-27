@@ -1,7 +1,7 @@
 ---
 layout: paper
 title: Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers
-subtitle: Chignolin (CLN025) unfolding kinetics from short molecular dynamics simulations using CV-FEST and HLDA, with code, PLUMED inputs and raw trajectories.
+subtitle: Unfolding kinetics of the Chignolin variant CLN025 from short molecular dynamics simulations using CV-FEST and HLDA, with code, PLUMED inputs and raw trajectories.
 reader_question: Unfolding kinetics from short simulations
 reader_summary: In CLN025, a Chignolin variant, a score derived from wild-type simulations tracked the average effect of mutations at each residue. Across individual variants, the separation between folded and unfolded states also correlated with changes in unfolding time.
 bibtex: /assets/bib/guiding-peptide-kinetics.bib
@@ -9,15 +9,16 @@ authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
 venue: Journal of Chemical Theory and Computation
 year: 2026
 date: 2026-04-20
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-27
 volume: 22
 issue: 9
 firstpage: 4573
 lastpage: 4580
 status: recent paper
-system: Chignolin (CLN025) point mutations
+system: CLN025 point mutations
 trajectory_index: https://doi.org/10.5281/zenodo.21933093
 plumed_inputs: https://doi.org/10.5281/zenodo.18866322
+dataset_license: https://creativecommons.org/licenses/by/4.0/
 methods:
   - CV-FEST
   - HLDA
@@ -31,8 +32,10 @@ pmid: "42007551"
 pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
 pubmed: https://pubmed.ncbi.nlm.nih.gov/42007551/
 code_name: Guiding peptide kinetics reproduction code
-dataset_doi: 10.5281/zenodo.18864706
-dataset_concept_doi: 10.5281/zenodo.18864705
+code_doi: 10.5281/zenodo.18864706
+code_concept_doi: 10.5281/zenodo.18864705
+code_license: https://spdx.org/licenses/MIT.html
+code_languages: [Python, Jupyter Notebook, Shell]
 og_image: /assets/img/mfpt-lambda-corr-scatter.png
 og_image_alt: Correlation between the HLDA eigenvalue and mutation-dependent mean first passage time ratios.
 license: https://creativecommons.org/licenses/by/4.0/
@@ -71,7 +74,7 @@ The paper reports two comparisons. [Figure 2a]({{ page.pmc }}#fig2) compares res
 
 The wild-type analysis estimates the average effect of substitutions at a given position. Individual substitutions at that position can have different effects. For the comparison across variants, we therefore calculated the HLDA eigenvalue separately for each mutant and examined its correlation with changes in unfolding time.
 
-Our related studies of [equilibrium stability]({{ '/papers/collective-variable-guided-engineering/' | relative_url }}) and [folding free energies]({{ '/papers/mt-dg/' | relative_url }}) address a different observable. The free-energy difference between folded and unfolded states determines their relative equilibrium populations. It does not, on its own, determine an unfolding rate.
+Our related studies of [equilibrium stability]({{ '/papers/collective-variable-guided-engineering/' | relative_url }}) and [folding free energies]({{ '/papers/mt-dg/' | relative_url }}) address a different observable. The free-energy difference between folded and unfolded states determines their relative equilibrium populations. It does not, on its own, determine an unfolding rate. The [Chignolin and CLN025 guide](/research/chignolin/) compares the three measurements.
 
 ## Links
 
@@ -82,8 +85,8 @@ Our related studies of [equilibrium stability]({{ '/papers/collective-variable-g
 - [DOI](https://doi.org/10.1021/acs.jctc.6c00418)
 - [Code repository](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics)
 - [Code and processed data, v1.0](https://zenodo.org/records/18864706) — analysis notebooks, inputs and archived results
-- [Raw molecular dynamics trajectories]({{ page.trajectory_index }}) — index, checksums and links to the eight component archives
-- [PLUMED files for CLN025]({{ page.plumed_inputs }}) — HLDA collective variables for the Chignolin variants
+- [Raw molecular dynamics trajectory index]({{ page.trajectory_index }}) — checksums and links to the eight component archives ([CC BY 4.0]({{ page.dataset_license }}))
+- [PLUMED files for CLN025]({{ page.plumed_inputs }}) — HLDA collective variables for the variants ([CC BY 4.0]({{ page.dataset_license }}))
 - [All versions of the code archive](https://doi.org/10.5281/zenodo.18864705)
 
 ## PLUMED inputs for all 38 systems

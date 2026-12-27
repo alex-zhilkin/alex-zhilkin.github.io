@@ -3,9 +3,14 @@ layout: paper
 title: Learning Conformational Free-Energy Differences from Short Multitemperature Molecular Dynamics Simulations
 subtitle: MT-dG predicts folding free energies for CLN025 and 37 point mutants from short simulations across ten temperatures.
 date: 2026-12-16
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-27
 preprint: bioRxiv
 code_name: MT-dG
+code_doi: 10.5281/zenodo.25531361
+code_concept_doi: 10.5281/zenodo.25531360
+code_license: https://polyformproject.org/licenses/noncommercial/1.0.0
+code_languages: [Python, Jupyter Notebook]
+dataset_license: https://creativecommons.org/licenses/by-nc/4.0/
 predictions: https://raw.githubusercontent.com/MendelsResearchGroup/mt-dg/eae13f9d1f936a2e6b3936f41c80938b975ae674/evaluation/data/figure2_predictions.csv
 license: https://creativecommons.org/licenses/by/4.0/
 abstract: |-
@@ -39,6 +44,8 @@ For [Figure 2a–b of the bioRxiv preprint](https://www.biorxiv.org/content/10.6
 - [Evaluation data](https://github.com/MendelsResearchGroup/mt-dg/tree/main/evaluation/data) include the reference values and held-out predictions.
 - [Model inputs and weights](https://github.com/MendelsResearchGroup/mt-dg/releases/tag/paper-inputs-v1) include `multi.zip` for the ten-temperature model and one archive per target temperature for the single-temperature comparison. The [data notes](https://github.com/MendelsResearchGroup/mt-dg/blob/main/data/README.md) describe the descriptors and checksums.
 
+The [Zenodo release](https://doi.org/{{ page.code_doi }}) preserves the code, simulation descriptors and model weights used in the preprint. The original MT-dG code uses the [PolyForm Noncommercial 1.0.0 license]({{ page.code_license }}). The original data, predictions and weights use [CC BY-NC 4.0]({{ page.dataset_license }}). See the [repository license](https://github.com/MendelsResearchGroup/mt-dg/blob/main/LICENSE) for third-party terms.
+
 ### Related work on CLN025
 
-MT-dG estimates the free-energy difference between folded and unfolded states. In related studies of Chignolin, we examined [how mutations affect melting temperature](/papers/collective-variable-guided-engineering/) and [how long unfolding takes](/papers/guiding-peptide-kinetics/). An equilibrium free-energy difference alone does not determine that time.
+MT-dG estimates the free-energy difference between folded and unfolded states. In related studies of [CLN025, a variant of Chignolin](/research/chignolin/), we examined [how mutations affect melting temperature](/papers/collective-variable-guided-engineering/) and [how long unfolding takes](/papers/guiding-peptide-kinetics/). An equilibrium free-energy difference alone does not determine that time.

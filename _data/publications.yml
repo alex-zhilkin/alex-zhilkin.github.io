@@ -17,6 +17,7 @@
   doi: "10.64898/2026.12.15.774273"
   pdf: https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1.full.pdf
   github: https://github.com/MendelsResearchGroup/mt-dg
+  zenodo: https://zenodo.org/records/25531361
   bibtex: /assets/bib/mt-dg.bib
 
 - title: "Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers"

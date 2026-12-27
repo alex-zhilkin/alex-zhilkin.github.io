@@ -65,7 +65,7 @@
       "@type": "WebSite",
       "@id": "{{ home }}#website",
       "name": {{ site.author.full_name | jsonify }},
-      "alternateName": {{ site.author.name | jsonify }},
+      "alternateName": [{{ site.author.name | jsonify }}, {{ site.url | split: '://' | last | jsonify }}],
       "url": {{ home | jsonify }},
       "author": { "@id": "{{ home }}#person" }
     },

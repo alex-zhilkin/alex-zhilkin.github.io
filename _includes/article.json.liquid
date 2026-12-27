@@ -72,14 +72,7 @@
   "@id": "{{ work.github }}#software",
   "name": {{ page.code_name | default: work.title | jsonify }},
   "codeRepository": {{ work.github | jsonify }},
-  {% if page.predictions %}"programmingLanguage": "Python",{% endif %}
-  {% if work.zenodo %}
-  "url": {{ work.zenodo | jsonify }},
-  "identifier": "https://doi.org/{{ page.dataset_doi }}",
-  "isPartOf": { "@id": "https://doi.org/{{ page.dataset_concept_doi }}" },
-  "programmingLanguage": ["Python", "Jupyter Notebook", "Shell"],
-  "license": "https://spdx.org/licenses/MIT.html",
-  {% endif %}
+  {% if work.zenodo %}{% include software-archive.json.liquid url=work.zenodo paper=page %}{% endif %}
   "citation": { "@id": "{{ canonical }}#article" }
 }
 {% endif %}
@@ -93,7 +86,10 @@
   "keywords": {{ work.keywords | jsonify }},
   "variableMeasured": ["Temperature (K)", "Folding free energy (kJ/mol)"],
   "isAccessibleForFree": true,
-  "citation": { "@id": "{{ canonical }}#article" },
+  "creator": {% include authors.json.liquid names=work.authors %},
+  "license": {{ page.dataset_license | jsonify }},
+  "citation": "https://doi.org/{{ work.doi }}",
+  "isPartOf": "https://doi.org/{{ page.code_doi }}",
   "distribution": {
     "@type": "DataDownload",
     "encodingFormat": "text/csv",
@@ -110,7 +106,10 @@
   "url": {{ page.trajectory_index | jsonify }},
   "identifier": {{ page.trajectory_index | jsonify }},
   "creator": { "@id": "{{ home }}#person" },
-  "citation": { "@id": "{{ canonical }}#article" }
+  "datePublished": "2026-08-14",
+  "isAccessibleForFree": true,
+  "license": {{ page.dataset_license | jsonify }},
+  "citation": "https://doi.org/{{ work.doi }}"
 }
 {% endif %}
 {% if page.plumed_inputs %},
@@ -122,6 +121,9 @@
   "url": {{ page.plumed_inputs | jsonify }},
   "identifier": {{ page.plumed_inputs | jsonify }},
   "creator": { "@id": "{{ home }}#person" },
-  "citation": { "@id": "{{ canonical }}#article" }
+  "datePublished": "2026-03-04",
+  "isAccessibleForFree": true,
+  "license": {{ page.dataset_license | jsonify }},
+  "citation": "https://doi.org/{{ work.doi }}"
 }
 {% endif %}

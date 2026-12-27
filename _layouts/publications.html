@@ -31,7 +31,7 @@ layout: default
         {% if paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>{% endif %}
         {% if paper.record %}<a href="{{ paper.record }}">University record</a>{% endif %}
         {% if paper.github %}<a href="{{ paper.github }}">Code</a>{% endif %}
-        {% if paper.zenodo %}<a href="{{ paper.zenodo }}">Code archive</a>{% endif %}
+        {% if paper.zenodo %}<a href="{{ paper.zenodo }}">Zenodo archive</a>{% endif %}
         {% if paper.bibtex %}<a href="{{ paper.bibtex | relative_url }}" download aria-label="Download BibTeX for {{ paper.title | escape }}">BibTeX</a>{% endif %}
         <a href="{{ paper.details | relative_url }}citation.ris" download="{{ paper.slug }}.ris" aria-label="Download RIS for {{ paper.title | escape }}">RIS</a>
       </div>

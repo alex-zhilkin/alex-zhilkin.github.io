@@ -1,0 +1,5 @@
+"url": {{ include.url | jsonify }},
+"identifier": "https://doi.org/{{ include.paper.code_doi }}",
+"isPartOf": { "@id": "https://doi.org/{{ include.paper.code_concept_doi }}" },
+"programmingLanguage": {{ include.paper.code_languages | jsonify }},
+"license": {{ include.paper.code_license | jsonify }},

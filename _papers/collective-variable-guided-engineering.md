@@ -4,7 +4,7 @@ code_name: CV-guided free-energy surface engineering
 title: Collective Variable-Guided Engineering of the Free-Energy Surface of a Small Peptide
 subtitle: How collective variables derived from short simulations of CLN025 help identify mutations that stabilize or destabilize the folded state.
 date: 2026-07-10
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-27
 volume: 66
 issue: 14
 firstpage: 8465
@@ -19,6 +19,6 @@ abstract: |-
 
 ## Which positions affect Chignolin stability?
 
-We used short simulations of wild-type CLN025 to assign a weight to each residue. Positions with larger weights tended to show larger drops in melting temperature when mutated. In [Figure 3](collective-variable-guided-engineering.pdf#page=5), the correlation between residue weight and the mean melting-temperature shift at each position was −0.98. The individual results for the 36 substitutions appear separately in Figure S11.
+We used short simulations of [CLN025, a variant of Chignolin](/research/chignolin/), to assign a weight to each residue. Positions with larger weights tended to show larger drops in melting temperature when mutated. In [Figure 3](collective-variable-guided-engineering.pdf#page=5), the correlation between residue weight and the mean melting-temperature shift at each position was −0.98. The individual results for the 36 substitutions appear separately in Figure S11.
 
 The [analysis repository](https://github.com/MendelsResearchGroup/CV-guided-FES-engineering) contains the simulation inputs and HLDA scripts. Two related studies examine [folding free energies across temperatures with MT-dG](/papers/mt-dg/) and [the time it takes a peptide to unfold](/papers/guiding-peptide-kinetics/).

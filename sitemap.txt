@@ -1,0 +1,8 @@
+---
+layout: null
+sitemap: false
+---
+{% assign urls = site.papers | concat: site.html_pages | where_exp: 'doc', 'doc.sitemap != false' -%}
+{% for doc in urls -%}
+{{ doc.url | replace: 'index.html', '' | absolute_url }}
+{% endfor -%}

@@ -7,7 +7,10 @@ const read = path => readFileSync(join("_site", path), "utf8");
 const pages = readdirSync("_site", { recursive: true }).filter(path => path.endsWith("index.html"));
 assert.ok(pages.includes("index.html"), "Missing homepage");
 const origin = new URL(read("robots.txt").match(/^Sitemap: (\S+)/m)[1]).origin;
-const sitemap = new Set(Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]));
+const locations = Array.from(read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+const sitemap = new Set(locations);
+assert.equal(sitemap.size, locations.length, "Duplicate page in XML sitemap");
+assert.deepEqual(read("sitemap.txt").trimEnd().split(/\r?\n/).sort(), locations.sort(), "Sitemaps disagree");
 assert.equal(sitemap.size, pages.length, "List only canonical HTML pages in the sitemap");
 const entries = Array.from(read("feed.xml").matchAll(/<entry>([\s\S]*?)<\/entry>/g), m => m[1]);
 const feed = new Map(entries.map(entry => [entry.match(/<id>([^<]+)<\/id>/)[1], entry]));
@@ -44,6 +47,9 @@ for (const file of pages) {
   titles.add(title);
   const person = graph.find(node => node["@type"] === "Person");
   assert.ok(person?.name && person.alternateName);
+  const website = graph.find(node => node["@type"] === "WebSite");
+  assert.equal(website.name, person.name, file);
+  assert.ok(html.includes(`property="og:site_name" content="${website.name}"`), file);
   const entity = graph.find(node => node.url === canonical && !["WebSite", "Person"].includes(node["@type"]));
   assert.ok(entity, `Missing page entity for ${file}`);
   if (canonical === origin + "/") {
@@ -52,7 +58,11 @@ for (const file of pages) {
   }
   if (canonical === origin + "/research/chignolin/") {
     assert.equal(entity.citation.length, 3);
-    for (const paper of entity.citation) assert.ok(html.includes('href="' + new URL(paper.url).pathname), paper.name);
+    for (const paper of entity.citation) {
+      const path = new URL(paper.url).pathname;
+      assert.ok(html.includes('href="' + path), paper.name);
+      assert.ok(read(path + "index.html").includes('href="/research/chignolin/"'), paper.name);
+    }
   }
   if (canonical === origin + "/software/") {
     const resources = entity.mainEntity.itemListElement;
@@ -66,6 +76,13 @@ for (const file of pages) {
       const target = new URL(item.citation?.url || item.url);
       const detail = read(target.pathname + "index.html");
       assert.ok(detail.includes('"' + item["@id"] + '"'), item.name);
+      if (item.identifier) {
+        assert.ok(item.license && item.programmingLanguage.length, item.name);
+        assert.equal(item.identifier, "https://doi.org/10.5281/zenodo." + item.url.split("/").at(-1));
+        for (const source of [html, detail, read("publications/index.html")]) {
+          assert.ok(source.includes('href="' + item.url + '"'), item.name);
+        }
+      }
       if (item.citation) assert.ok(detail.includes('href="' + project.pathname + project.hash + '"'), url);
     }
   } else if (entity["@type"] === "CollectionPage") {
@@ -87,6 +104,25 @@ for (const file of pages) {
   if (["ScholarlyArticle", "Thesis"].includes(entity["@type"])) {
     papers++;
     const authors = entity.author.map(a => a["@id"] === person["@id"] ? person.name : a.name);
+    const datasets = graph.filter(node => node["@type"] === "Dataset");
+    const software = graph.find(node => node["@type"] === "SoftwareSourceCode");
+    if (canonical === origin + "/papers/mt-dg/") {
+      assert.equal(authors[0], person.name);
+      assert.equal(datasets.length, 1);
+      assert.equal(datasets[0].license, "https://creativecommons.org/licenses/by-nc/4.0/");
+      assert.equal(datasets[0].isPartOf, software.identifier);
+      assert.equal(software.license, "https://polyformproject.org/licenses/noncommercial/1.0.0");
+    }
+    if (canonical === origin + "/papers/guiding-peptide-kinetics/") {
+      assert.equal(datasets.length, 2);
+      for (const dataset of datasets) assert.equal(dataset.license, "https://creativecommons.org/licenses/by/4.0/");
+      assert.equal(software.license, "https://spdx.org/licenses/MIT.html");
+    }
+    for (const dataset of datasets) {
+      const doi = entity.identifier.find(id => id.propertyID === "DOI").value;
+      assert.equal(dataset.citation, "https://doi.org/" + doi, dataset.name);
+      assert.ok(dataset.creator && dataset.license && html.includes('href="' + dataset.license + '"'), dataset.name);
+    }
     const entry = feed.get(canonical);
     assert.ok(entry?.includes('href="' + entity.encoding.contentUrl + '"'), canonical);
     assert.deepEqual(Array.from(entry.matchAll(/<name>([^<]+)<\/name>/g), m => m[1]), authors, file);

@@ -25,6 +25,7 @@
           "name": {{ paper.code_name | default: project.name | jsonify }},
           "description": {{ project.description | jsonify }},
           "codeRepository": {{ work.github | jsonify }},
+          {% if work.zenodo %}{% include software-archive.json.liquid url=work.zenodo paper=paper %}{% endif %}
           "keywords": {{ work.keywords | jsonify }},
           "citation": {
             "@type": "{% if work.thesis %}Thesis{% else %}ScholarlyArticle{% endif %}",
