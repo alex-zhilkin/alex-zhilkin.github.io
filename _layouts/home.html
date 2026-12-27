@@ -37,7 +37,7 @@ layout: default
       <p class="venue">{{ paper.short_venue | default: paper.venue }}, {{ paper.year }}</p>
       {% if paper.slug == 'mt-dg' %}
       <figure class="mt-comparison">
-        <figcaption>Mean absolute error in folding free energy for CLN025 and 37 mutants. Both trajectory models used 200 ns per peptide. <a href="{{ paper.details | relative_url }}#results">Fig. 2a–b</a></figcaption>
+        <figcaption>Mean absolute error in folding ΔG for CLN025 and 37 mutants. Both trajectory models used 200 ns per peptide. <a href="{{ paper.details | relative_url }}#folding-curves">See the ΔG curves</a></figcaption>
         <div>
           {% for row in paper.comparison %}
           <div class="measurement">
@@ -60,7 +60,7 @@ layout: default
     <a class="action" href="{{ '/software/' | relative_url }}">All resources {% include icon.liquid name="arrow" %}</a>
   </div>
   <div class="prose">
-    <p>Our studies of CLN025 include the <a href="{{ '/software/#mt-dg' | relative_url }}">MT-dG models and evaluation data</a> for folding free energies and the <a href="{{ '/software/#guiding-peptide-kinetics' | relative_url }}">PLUMED inputs and trajectories</a> for unfolding kinetics.</p>
+    <p>For CLN025, we’ve shared the <a href="{{ '/software/#mt-dg' | relative_url }}">MT-dG models and predictions</a> and the <a href="{{ '/software/#guiding-peptide-kinetics' | relative_url }}">PLUMED inputs and trajectories</a> we used to estimate unfolding times.</p>
     <p>I co-authored <a href="{{ site.lammps_repo }}">lammps.js</a>, a WebAssembly port of LAMMPS. The <a href="{{ '/lammps-js/' | relative_url }}">interactive auxetic network</a> uses it to simulate the response of a lattice to compression.</p>
   </div>
 </section>

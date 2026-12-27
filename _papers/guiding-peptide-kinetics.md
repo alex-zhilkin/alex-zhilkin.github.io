@@ -1,9 +1,9 @@
 ---
 layout: paper
 title: Guiding Peptide Kinetics via Collective-Variable Tuning of Free-Energy Barriers
-subtitle: Unfolding kinetics of the Chignolin variant CLN025 from short molecular dynamics simulations using CV-FEST and HLDA, with code, PLUMED inputs and raw trajectories.
-reader_question: Unfolding kinetics from short simulations
-reader_summary: In CLN025, a Chignolin variant, a score derived from wild-type simulations tracked the average effect of mutations at each residue. Across individual variants, the separation between folded and unfolded states also correlated with changes in unfolding time.
+subtitle: How substitutions at seven positions in CLN025 affected unfolding times, with our analysis code, PLUMED inputs and archived trajectories.
+reader_question: Which substitutions sped up unfolding?
+reader_summary: The largest average speedup was at Tyr9, the last residue in CLN025. We could identify that site from short simulations of the wild type alone.
 bibtex: /assets/bib/guiding-peptide-kinetics.bib
 authors: Alexander Zhilkin, Muralika Medaparambath, Dan Mendels
 venue: Journal of Chemical Theory and Computation
@@ -43,38 +43,42 @@ abstract: >-
   While recent advances in AI have transformed protein structure prediction, protein function is also strongly influenced by the thermodynamic and kinetic features encoded in its underlying free-energy surface. Here, we propose a framework to rationally reshape this landscape in order to control conformational transition rates, built on the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework, and validate it on point mutations of the miniprotein Chignolin. The framework relies on Harmonic Linear Discriminant Analysis (HLDA)-based collective variables (CVs) constructed from short molecular dynamics trajectories confined to metastable basins, requiring only limited sampling within each basin. Notably, the HLDA CV derived solely from the wild-type system already provides residue-level scores that predict whether mutations at specific positions are likely to accelerate or slow unfolding transitions. Furthermore, we find that the leading HLDA eigenvalue associated with the derived CV, a quantitative measure of the one-dimensional statistical separation between folded and unfolded ensembles, is significantly correlated with transition rates across mutations. Together, these results suggest that kinetic effects of point mutations can be inferred from minimal local sampling, providing a practical route for guiding the engineering of transition rates without exhaustive simulations or large training data sets.
 ---
 
-## Overview
+## What can we learn before the peptide unfolds?
+{: #overview }
 
-This work studies whether mutation-dependent peptide kinetics can be estimated without exhaustively simulating transition events for every candidate mutation. The approach uses molecular dynamics trajectories sampled within folded and unfolded metastable states to construct a collective variable that captures kinetic sensitivity.
+Waiting for a folded peptide to unfold once can take a long time. To estimate a mean unfolding time, we need many such events. We wanted to know how much we could infer about a mutation from the much shorter stretches of motion within each state.
 
-The collective variable is constructed with Harmonic Linear Discriminant Analysis (HLDA) and used within the Collective Variables for Free Energy Surface Tailoring (CV-FEST) framework. The central assumption is that local fluctuations inside metastable states contain information about the free-energy barrier separating those states.
+We started with short simulations of folded and unfolded CLN025. Harmonic linear discriminant analysis (HLDA) gave us a weighted combination of distances that separates the two sets of structures. We then checked what those weights told us about unfolding times, which we estimated separately using short-time infrequent metadynamics.
 
-## Results
+## Unfolding times across mutants
 {: #results }
 
-The paper reports two comparisons. [Figure 2a]({{ page.pmc }}#fig2) compares residue averages (Pearson’s r = 0.96 at a first-passage threshold of 0.38). [Figure 3a]({{ page.pmc }}#fig3) compares individual variants (r = −0.68 at 0.36). The plots below illustrate the two analyses. For the exact data selections and reported statistics, see the published panels.
-
-[Download the reported correlations and thresholds (CSV)]({{ '/assets/data/chignolin-reported-correlations.csv' | relative_url }}) · [Browse the analysis notebooks](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics/tree/main/src/paper_plots)
+For each mutant, we measured how well the HLDA collective variable separated its folded and unfolded structures. Mutants with a clearer separation generally took longer to unfold. In [Figure 3a]({{ page.pmc }}#fig3), the correlation with the log ratio of unfolding times was −0.68 at a first-passage threshold of 0.36 nm.
 
 <figure class="paper-figure">
   <img loading="lazy" decoding="async" src="{{ '/assets/img/mfpt-lambda-corr-scatter.png' | relative_url }}" alt="Scatter plot showing the correlation between HLDA lambda and mutation-dependent mean first passage time ratios.">
   <figcaption>
-    <strong>Individual variants.</strong> The horizontal axis shows how well the collective variable separates folded and unfolded states. The vertical axis shows the log of the wild-type unfolding mean first-passage time (MFPT) divided by the variant’s MFPT. Positive values indicate faster unfolding in the variant.
+    <strong>One point per mutant.</strong> The vertical axis shows log(MFPT<sub>WT</sub> / MFPT<sub>mutant</sub>), where MFPT is the mean first-passage time. A point above zero means the mutant unfolded faster.
   </figcaption>
 </figure>
+
+We also tried using just the wild type. For each residue, we took the mean absolute HLDA weight of the distances involving it. We compared that score with the average log ratio for substitutions at the same position. The correlation across the seven positions was 0.96 at a threshold of 0.38 nm ([Figure 2a]({{ page.pmc }}#fig2)).
 
 <figure class="paper-figure">
   <img loading="lazy" decoding="async" src="{{ '/assets/img/mean-residue-weight-scatter-plot.png' | relative_url }}" alt="Wild-type HLDA score for each residue versus the mean log ratio of wild-type to mutant unfolding times.">
   <figcaption>
-    <strong>Residue averages.</strong> Each point represents one position in CLN025. The vertical axis averages the log ratios over the substitutions studied at that position, so a single point can represent several variants.
+    <strong>One point per position.</strong> We calculated the horizontal coordinate entirely from simulations of wild-type CLN025. Each vertical coordinate averages several substitutions.
   </figcaption>
 </figure>
 
-## Interpretation
+The plots here illustrate the two comparisons. The [reported correlations and thresholds (CSV)]({{ '/assets/data/chignolin-reported-correlations.csv' | relative_url }}) refer to the published panels. The [analysis notebooks](https://github.com/MendelsResearchGroup/guiding-peptide-kinetics/tree/main/src/paper_plots) show which data went into each panel.
 
-The wild-type analysis estimates the average effect of substitutions at a given position. Individual substitutions at that position can have different effects. For the comparison across variants, we therefore calculated the HLDA eigenvalue separately for each mutant and examined its correlation with changes in unfolding time.
+## What the average leaves out
+{: #interpretation }
 
-Our related studies of [equilibrium stability]({{ '/papers/collective-variable-guided-engineering/' | relative_url }}) and [folding free energies]({{ '/papers/mt-dg/' | relative_url }}) address a different observable. The free-energy difference between folded and unfolded states determines their relative equilibrium populations. It does not, on its own, determine an unfolding rate. The [Chignolin and CLN025 guide](/research/chignolin/) compares the three measurements.
+Every substitution at Tyr9 gets the same wild-type score. To distinguish two substitutions at that site, we needed the short trajectories of the individual mutants.
+
+The position that mattered most also depended on what we measured. [Pro3](/research/chignolin/) had the largest average drop in [melting temperature](/papers/collective-variable-guided-engineering/), whereas Tyr9 had the largest average acceleration of unfolding. We looked at the equilibrium side of this question in more detail in [our work on folding free energies](/papers/mt-dg/).
 
 ## Links
 

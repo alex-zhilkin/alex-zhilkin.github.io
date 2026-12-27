@@ -147,7 +147,7 @@ footer { margin-top: 4.25rem; border-top: 1px solid var(--rule); padding: 1.25re
 .prose h3 { margin: 1.75rem 0 .75rem; }
 .prose code { background: var(--wash); padding: .1rem .3rem; font-size: .9em; }
 .prose ul, .prose ol { padding-left: 1.35rem; }
-.mt-dg-results, .peptide-comparison {
+.mt-dg-results, .peptide-comparison, .dg-values {
   width: 100%;
   margin: 1.25rem 0;
   border-collapse: collapse;
@@ -155,19 +155,67 @@ footer { margin-top: 4.25rem; border-top: 1px solid var(--rule); padding: 1.25re
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
-:is(.mt-dg-results, .peptide-comparison) :is(th, td) {
+:is(.mt-dg-results, .peptide-comparison, .dg-values) :is(th, td) {
   padding: .7rem clamp(.3rem, 1.5vw, .8rem);
   border-bottom: 1px solid var(--rule);
   text-align: left;
 }
-.mt-dg-results th, .peptide-comparison thead { color: var(--heading); background: var(--wash); }
-.mt-dg-results :is(th, td):not(:first-child) { text-align: right; }
+.mt-dg-results th, .peptide-comparison thead, .dg-values thead { color: var(--heading); background: var(--wash); }
+:is(.mt-dg-results, .dg-values) :is(th, td):not(:first-child) { text-align: right; }
 .mt-dg-results :is(th, td):first-child { width: 48%; }
 .mt-dg-results :is(th, td):nth-child(2) { width: 18%; }
 .mt-dg-results td:not(:first-child) { white-space: nowrap; }
 .peptide-comparison th[scope="row"] { font-weight: 550; white-space: nowrap; }
 .peptide-comparison code { background: none; padding: 0; white-space: nowrap; font-size: 1em; }
 .peptide-comparison strong { color: var(--detail); background: var(--wash); }
+
+/* Folding free energy curves */
+.dg-curves { margin: 1.5rem 0 1.75rem; border-block: 1px solid var(--rule); padding: 1rem 0; }
+.dg-controls, .dg-legend, .dg-legend span { display: flex; align-items: center; gap: .55rem; }
+.dg-controls { justify-content: space-between; flex-wrap: wrap; font-size: .95rem; }
+.dg-controls select {
+  margin-left: .4rem;
+  padding: .55rem .4rem;
+  border: 1px solid var(--rule);
+  border-radius: .2rem;
+  color: var(--heading);
+  background: var(--paper);
+  font: inherit;
+}
+.dg-legend { gap: 1.2rem; }
+.dg-legend span::before { content: ""; width: 1.8rem; border-top: 2px solid var(--accent); }
+.dg-legend span + span::before { border-top: 2px dashed var(--honey); }
+.dg-unit, .dg-temperature { color: var(--muted); font-size: .9rem; }
+.dg-unit { margin-top: 1rem; }
+.dg-temperature { text-align: center; margin: .35rem 0 .9rem; }
+.dg-curves svg { display: block; width: 100%; font: .8rem "DM Sans", Arial, sans-serif; fill: var(--muted); }
+.dg-curves line { stroke: var(--rule); }
+.dg-curves .dg-zero { stroke: var(--muted); }
+.dg-reference { color: var(--accent); }
+.dg-prediction { color: var(--honey); }
+.dg-curves polyline { stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.dg-prediction polyline { stroke-dasharray: 7 5; }
+.dg-curves :is(circle, rect) { fill: currentColor; }
+.dg-curves summary { color: var(--accent); cursor: pointer; padding: .45rem 0; font-size: .95rem; }
+.dg-values { margin-block: .5rem; }
+.dg-values tbody th { font-weight: 500; }
+.dg-curves figcaption { margin-top: .4rem; }
+.dg-curves figcaption a { text-decoration: underline; text-underline-offset: .2em; }
+#folding-curves { scroll-margin-top: 1.25rem; }
+@media (max-width: 680px) {
+  .dg-curves svg { font-size: 1.15rem; }
+  .dg-curves .dg-minor { display: none; }
+}
+@media (max-width: 500px) {
+  .dg-curves svg { font-size: 1.6rem; overflow: visible; }
+  .dg-curves line { stroke-width: 1.6; }
+  .dg-curves polyline { stroke-width: 3; }
+  .dg-prediction polyline { stroke-dasharray: 10 6; }
+  .dg-legend { margin-top: .45rem; }
+}
+@media (max-width: 365px) {
+  .dg-curves svg { font-size: 1.85rem; }
+}
 
 /* Publication archive and articles */
 .software nav { margin-top: 1.2rem; gap: .6rem 1.5rem; font-size: .96rem; }

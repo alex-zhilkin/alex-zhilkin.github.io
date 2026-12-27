@@ -1,0 +1,52 @@
+<figure class="dg-curves" id="dg-curves">
+  <div class="dg-plot" hidden>
+    <div class="dg-controls">
+      <label>Peptide
+        <select>
+          {% for peptide in site.data.mt_dg %}
+          <option value="{{ peptide[0] }}" data-values="{{ peptide[1] | jsonify }}"{% if peptide[0] == 'WT' %} selected{% endif %}>{% if peptide[0] == 'WT' %}CLN025 (wild type){% else %}{{ peptide[0] }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="dg-legend"><span>Reference</span><span>MT-dG</span></div>
+    </div>
+    <div class="dg-unit">Folding ΔG (kJ/mol)</div>
+    <svg viewBox="-48 -18 620 304" role="img" aria-labelledby="dg-title">
+      <title id="dg-title">Folding free energy by temperature for CLN025</title>
+      {% assign ticks = "20,15,10,5,0,-5,-10" | split: "," %}
+      {% for tick in ticks %}
+      {% assign y = tick | times: -8 | plus: 160 %}
+      <line x1="0" x2="540" y1="{{ y }}" y2="{{ y }}"{% if tick == '0' %} class="dg-zero"{% endif %} />
+      <text x="-12" y="{{ y }}" text-anchor="end" dy=".35em">{{ tick | replace: '-', '−' }}</text>
+      {% endfor %}
+      {% for row in site.data.mt_dg.WT %}
+      {% assign tick_index = forloop.index0 | modulo: 3 %}
+      <text x="{{ forloop.index0 | times: 60 }}" y="274" text-anchor="middle"{% if tick_index != 0 %} class="dg-minor"{% endif %}>{{ row[0] }}</text>
+      {% endfor %}
+      <g class="dg-reference">
+        <polyline />
+        {% for row in site.data.mt_dg.WT %}<circle r="4" />{% endfor %}
+      </g>
+      <g class="dg-prediction">
+        <polyline />
+        {% for row in site.data.mt_dg.WT %}<rect width="8" height="8" x="-4" y="-4" />{% endfor %}
+      </g>
+    </svg>
+    <div class="dg-temperature">Temperature (K)</div>
+  </div>
+  <details>
+    <summary>ΔG values for <span>CLN025 (wild type)</span> in kJ/mol</summary>
+    <table class="dg-values">
+      <thead><tr><th scope="col">Temp. (K)</th><th scope="col">Reference</th><th scope="col">MT-dG</th></tr></thead>
+      <tbody>
+        {% for row in site.data.mt_dg.WT %}
+        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] | round: 2 }}</td><td>{{ row[2] | round: 2 }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  <figcaption>
+    The reference values come from <a href="{{ '/papers/collective-variable-guided-engineering/' | relative_url }}">parallel tempering simulations</a>, with linear interpolation between temperatures where needed. The dashed line shows MT-dG predictions for a peptide held out of training. Plotted from our <a href="{{ page.predictions }}">Figure 2 data</a> (<a href="{{ page.dataset_license }}">CC BY-NC 4.0</a>). Residue numbering starts at zero.
+  </figcaption>
+</figure>
+<script type="module" src="{{ '/assets/js/folding-curves.js' | relative_url }}"></script>

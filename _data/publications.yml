@@ -12,7 +12,7 @@
     - { label: Ten temperatures, mae: 1.147 }
   details: "/papers/mt-dg/"
   featured: true
-  summary: "MT-dG predicts folding free energies from short molecular dynamics simulations. For CLN025 and 37 point mutants, splitting 200 ns per peptide across ten temperatures raised the mean predictive R² from 0.476 to 0.737."
+  summary: "We got better predictions of folding ΔG at 340 K when we spent just 20 of our 200 ns there. Running the remaining 180 ns at higher temperatures cut the mean absolute error from 2.16 to 1.30 kJ/mol."
   paper: https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1
   doi: "10.64898/2026.12.15.774273"
   pdf: https://www.biorxiv.org/content/10.64898/2026.12.15.774273v1.full.pdf
@@ -30,7 +30,7 @@
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13173532/
   bibtex: /assets/bib/guiding-peptide-kinetics.bib
   featured: true
-  summary: "In CLN025, the separation of folded and unfolded ensembles along an HLDA collective variable correlates with changes in unfolding time across mutants."
+  summary: "We used short simulations of wild-type CLN025 to identify positions where substitutions tended to speed up unfolding. The largest average speedup was at Tyr9."
   github: https://github.com/MendelsResearchGroup/guiding-peptide-kinetics
   zenodo: https://zenodo.org/records/18864706
   details: "/papers/guiding-peptide-kinetics/"
@@ -50,7 +50,7 @@
   pmc: https://pmc.ncbi.nlm.nih.gov/articles/PMC13418176/
   bibtex: /assets/bib/collective-variable-guided-engineering.bib
   featured: true
-  summary: "This study relates fluctuations in short simulations of CLN025 to the effects of point mutations on the equilibrium stability of the folded state."
+  summary: "Pro3 had the largest weight in our analysis of wild-type CLN025. It was also the site where substitutions lowered the melting temperature the most on average."
   doi: "10.1021/acs.jcim.6c00674"
   paper: "https://pubs.acs.org/doi/10.1021/acs.jcim.6c00674"
   arxiv: "2602.19906"

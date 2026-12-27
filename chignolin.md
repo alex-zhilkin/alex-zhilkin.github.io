@@ -2,13 +2,13 @@
 layout: research
 title: Chignolin and CLN025
 seo_title: Chignolin and CLN025 | Sequences, structures and folding data
-description: Chignolin and CLN025 differ at their two ends. Compare their sequences and PDB structures, then explore folding free energies and unfolding times for CLN025 mutants.
+description: Chignolin and CLN025 sequences and structures, with results from our simulations of melting, unfolding and folding free energy (ΔG) in CLN025 mutants.
 permalink: /research/chignolin/
 last_modified_at: 2026-12-27
 subject: Chignolin
 ---
 
-Chignolin is a ten-residue peptide that folds into a β-hairpin. **CLN025 is a variant of Chignolin** with tyrosine (Y) in place of glycine (G) at both ends. The eight residues in between are identical.
+I work with [CLN025](https://doi.org/10.1021/ja8030533), a variant of [Chignolin](https://doi.org/10.1016/j.str.2004.05.022). Both are ten residues long and fold into a β-hairpin. They differ only at the ends, where CLN025 has tyrosine (Y) in place of glycine (G).
 
 <table class="peptide-comparison" aria-label="Peptide sequences and Protein Data Bank structures">
   <thead>
@@ -28,24 +28,31 @@ Chignolin is a ten-residue peptide that folds into a β-hairpin. **CLN025 is a v
   </tbody>
 </table>
 
-Honda and colleagues described [Chignolin in 2004](https://doi.org/10.1016/j.str.2004.05.022) and [CLN025 in 2008](https://doi.org/10.1021/ja8030533). In our three studies below, “wild type” means the unmodified CLN025 sequence.
+In our papers, “wild type” means CLN025. We number the residues from zero, so the P in the fourth position is Pro3.
 
-**How stable is the folded state, and how long does it last?** Two peptides can spend the same fraction of time folded even if one switches between states much faster. We studied how substitutions in CLN025 affect three different measurements.
+## What happened when we replaced Pro3?
+{: #changes-in-melting-temperature }
 
-## Folding free energy at a given temperature
+Replacing that one proline lowered the melting temperature by about 80 K on average in our simulations. That was the largest drop at any of the seven positions we studied.
 
-The free-energy difference tells us how the folded and unfolded populations compare at equilibrium. In the [MT-dG preprint](/papers/mt-dg/#results), we asked how best to spend 200 ns of simulation time per peptide. Sharing that time across ten temperatures reduced the mean absolute error from 1.655 to 1.147 kJ/mol compared with sampling at one temperature. We tested the model on CLN025 and 37 point mutants.
+We could also pick out Pro3 from [short simulations of wild-type CLN025](/papers/collective-variable-guided-engineering/). We looked for a combination of distances between residues that would tell us whether the peptide was folded. On average, the distances involving Pro3 carried the most weight.
 
-The [prediction table and notebook](/papers/mt-dg/#predictions) let you compare the models at each temperature. The [MT-dG archive](https://zenodo.org/records/25531361) also includes the simulation descriptors and model weights.
+## How long does the peptide stay folded?
+{: #time-to-unfold }
 
-## Changes in melting temperature
+At the melting temperature, the peptide spends half its time folded. That could mean many short visits to the folded state or a few long ones.
 
-At the melting temperature, the folded and unfolded populations are equal in a two-state description. Which positions are most sensitive to substitution? In our [equilibrium stability study](/papers/collective-variable-guided-engineering/), residue weights from harmonic linear discriminant analysis (HLDA) of the wild type tracked the average shift in melting temperature at each position.
+If you put the two papers side by side, look for the point labelled 3. It’s at the bottom of the [melting temperature plot](/papers/collective-variable-guided-engineering/collective-variable-guided-engineering.pdf#page=5) and near the middle of the [unfolding time plot](/papers/guiding-peptide-kinetics/guiding-peptide-kinetics.pdf#page=4). In the [unfolding study](/papers/guiding-peptide-kinetics/#results), the biggest average speedup came from replacing the very last residue, Tyr9.
 
-The [analysis scripts and example data](/software/#collective-variable-guided-engineering) cover this comparison. The average at a position can hide differences between individual substitutions.
+## Predicting folding ΔG at 340 K
+{: #folding-free-energy-at-a-given-temperature }
 
-## Time to unfold
+The melting temperature gives us one point on the folding free energy curve. It’s where ΔG is zero. In our [MT-dG preprint](/papers/mt-dg/#results), we tried to predict ΔG over a range of temperatures, starting at 340 K.
 
-To study kinetics, we measured how long it took a folded peptide to reach an unfolding threshold. In our [unfolding study](/papers/guiding-peptide-kinetics/#results), we compared these times with the separation of folded and unfolded ensembles along an HLDA collective variable. The analysis distinguishes a residue-level score from a comparison between individual mutants.
+Running all 200 ns per peptide at 340 K gave a mean absolute error of **2.16 kJ/mol** across CLN025 and 37 mutants. When we kept 20 ns at 340 K and spread the other 180 ns across nine higher temperatures, the error fell to **1.30 kJ/mol**. In both cases we trained the model using reference ΔG values at 340 K only.
 
-The [PLUMED inputs and trajectory archive](/software/#guiding-peptide-kinetics) serve different purposes. The reference frames let you check the collective variable for each system. Measuring unfolding times requires trajectories.
+The mean absolute error fell at all ten temperatures. One miss is easy to spot on the [ΔG plot](/papers/mt-dg/#folding-curves). At 400 K the two curves for wild-type CLN025 sit on opposite sides of zero. The reference simulations favour the folded state, while MT-dG favours the unfolded one.
+
+### Data from the three studies
+
+[Melting temperature analysis](/software/#collective-variable-guided-engineering) · [Unfolding trajectories and PLUMED inputs](/software/#guiding-peptide-kinetics) · [ΔG predictions](/papers/mt-dg/#predictions) · [Archived MT-dG models](https://zenodo.org/records/25531361)

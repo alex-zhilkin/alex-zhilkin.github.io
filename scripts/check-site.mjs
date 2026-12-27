@@ -112,6 +112,7 @@ for (const file of pages) {
       assert.equal(datasets[0].license, "https://creativecommons.org/licenses/by-nc/4.0/");
       assert.equal(datasets[0].isPartOf, software.identifier);
       assert.equal(software.license, "https://polyformproject.org/licenses/noncommercial/1.0.0");
+      checkFoldingCurves(html);
     }
     if (canonical === origin + "/papers/guiding-peptide-kinetics/") {
       assert.equal(datasets.length, 2);
@@ -168,3 +169,29 @@ for (const asset of ["client.js", "cpp/lammps.js"]) {
   assert.ok(existsSync(join("_site/assets/vendor/lammps.js", asset)), "Run npm run build:sim first");
 }
 console.log(`Checked ${pages.length} pages and ${links} local references.`);
+
+function checkFoldingCurves(html) {
+  const curves = JSON.parse(readFileSync("_data/mt_dg.json", "utf8"));
+  const options = Array.from(html.matchAll(/<option value="([^"]+)" data-values="([^"]+)"/g));
+  assert.equal(options.length, 38, "Expected CLN025 and 37 mutants");
+  assert.deepEqual(Object.fromEntries(options.map(([, id, data]) => [id, JSON.parse(data)])), curves);
+  assert.ok(html.includes('src="/assets/js/folding-curves.js"'));
+  const scores = [];
+  for (const [id, values] of Object.entries(curves)) {
+    assert.equal(values.length, 10, id);
+    const mean = values.reduce((sum, [, ref]) => sum + ref, 0) / values.length;
+    let residual = 0, total = 0;
+    values.forEach(([temperature, ref, pred], i) => {
+      assert.equal(temperature, 340 + 20 * i, id);
+      for (const v of [ref, pred]) assert.ok(Number.isFinite(v) && v >= -10 && v <= 20, id);
+      residual += (pred - ref) ** 2;
+      total += (ref - mean) ** 2;
+    });
+    if (id !== "WT") scores.push(1 - residual / total);
+  }
+  const meanR2 = scores.reduce((a, b) => a + b) / scores.length;
+  assert.equal(meanR2.toFixed(3), "0.895", "Mean within-mutant R² in Figure 2");
+  const [, reference, prediction] = curves.WT.find(([t]) => t === 400);
+  assert.equal(reference.toFixed(2), "-0.78");
+  assert.equal(prediction.toFixed(2), "0.89");
+}

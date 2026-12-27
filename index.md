@@ -8,7 +8,7 @@ last_modified_at: 2026-12-27
 intro: |-
   I study the statistical mechanics of peptide folding. I’m interested in what we can infer about rare transitions from molecular dynamics simulations too short to observe them directly.
 
-  In my work on [CLN025, a variant of Chignolin](/research/chignolin/), I use machine learning and collective variables to study how mutations affect [folding free energies](/papers/mt-dg/) and [unfolding rates](/papers/guiding-peptide-kinetics/). The starting point for both problems is the motion of the peptide within its folded and unfolded states.
+  I work with [CLN025, a ten-residue variant of Chignolin](/research/chignolin/). Even when the peptide stays folded for an entire simulation, it still moves. I use fluctuations within the folded and unfolded states to study how a mutation changes [the stability of the fold](/papers/mt-dg/) and [how long it lasts](/papers/guiding-peptide-kinetics/).
 ---
 
 I completed my MSc in Theoretical and Computational Methods at the University of Helsinki, where I worked on [Bayesian network structure learning]({{ '/papers/bayesian-networks/' | relative_url }}). My thesis focused on sampling Markov equivalent directed acyclic graphs.
